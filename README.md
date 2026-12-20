@@ -1,6 +1,6 @@
 # RedBlue Night Shift (`redblue-night-shift`)
 
-An autonomous overnight Red/Blue security testing and automated code-remediation pipeline. It runs against a sandboxed target application, discovers vulnerabilities, validates them with exploit scripts, generates minimal code fixes using **NVIDIA's model** (via the Tirion CLI), verifies the patches, and delivers a morning report.
+An autonomous overnight Red/Blue security testing and automated code-remediation pipeline. It runs against a sandboxed target application, discovers vulnerabilities, validates them with exploit scripts, generates minimal code fixes using **NVIDIA's `nvidia/nemotron-3.5-super-vl-120b-a12b` model** (via the Tirion CLI), verifies the patches, and delivers a morning report.
 
 ---
 
@@ -33,7 +33,7 @@ The orchestrator (`src/index.ts`) coordinates a sequential, crash-resilient mult
 3. **Triage Agent (`src/agents/triage.ts`)**
    Evaluates discovered findings and marks valid, actionable issues as `APPROVED` for remediation.
 4. **Fixer Agent (`src/agents/fixer.ts`)**
-   Takes `APPROVED` findings, creates an isolated fix branch (`fix/<finding-id>`), and invokes **Tirion** (`TIRION_BIN`) backed by **NVIDIA's model** to generate minimal, safe code patches that satisfy unit tests and SonarQube checks. If a fix fails or times out, the finding is marked `NEEDS_HUMAN`.
+   Takes `APPROVED` findings, creates an isolated fix branch (`fix/<finding-id>`), and invokes **Tirion** (`TIRION_BIN`) backed by **`nvidia/nemotron-3.5-super-vl-120b-a12b`** to generate minimal, safe code patches that satisfy unit tests and SonarQube checks. If a fix fails or times out, the finding is marked `NEEDS_HUMAN`.
 5. **Verifier Agent (`src/agents/verifier.ts`)**
    Validates each applied fix against unit tests, the SonarQube quality gate, and exploit replay (`FAIL_BLOCKED` confirms the vulnerability is mitigated).
 6. **Reporter Agent (`src/agents/reporter.ts`)**
@@ -70,7 +70,7 @@ cp .env.example .env
 
 Key variables in `.env.example`:
 - `TARGET_URL` / `ALLOWED_ORIGINS` / `TARGET_REPO_PATH`: Target application URL and local repository path.
-- `TIRION_BIN`: Path or binary name for Tirion (configured to use NVIDIA's model for code fixing).
+- `TIRION_BIN`: Path or binary name for Tirion (configured to use `nvidia/nemotron-3.5-super-vl-120b-a12b` for code fixing).
 - `DRY_RUN`: Set to `false` to apply real fixes.
 - `SONAR_HOST_URL`, `SONAR_PROJECT_KEY`, `SONAR_TOKEN`: SonarQube Cloud configuration.
 - `MAX_TOKENS_PER_NIGHT`, `MAX_DURATION_MS`: Overnight budget caps.
