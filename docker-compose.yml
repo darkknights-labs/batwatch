@@ -1,0 +1,9 @@
+services:
+  sandbox-target:
+    image: bkimminich/juice-shop:latest
+    container_name: redblue-sandbox-juice-shop
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=unsafe
+    restart: unless-stopped

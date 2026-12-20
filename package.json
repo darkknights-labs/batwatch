@@ -1,0 +1,30 @@
+{
+  "name": "redblue-night-shift",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "tsx src/index.ts",
+    "start:long": "tsx src/index.ts --long-run",
+    "test": "node --import tsx --test test/redblue.test.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@future-agi/omega-core": "^1.8.1",
+    "@future-agi/omega-memory": "^1.8.1",
+    "@future-agi/omega-sdk": "^1.8.1",
+    "dotenv": "^18.0.10"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}
