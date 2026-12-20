@@ -1,0 +1,76 @@
+import 'dotenv/config';
+import { loadConfig } from './config.js';
+import { createInitialLedger, loadLedger, saveLedger } from './ledger.js';
+import { logStep, setRunLogFile } from './logger.js';
+import { runReconAgent } from './agents/recon.js';
+import { runAttackerAgent } from './agents/attacker.js';
+import { runTriageAgent } from './agents/triage.js';
+import { runFixerAgent } from './agents/fixer.js';
+import { runVerifierAgent } from './agents/verifier.js';
+import { runReporterAgent } from './agents/reporter.js';
+import { runLogAnalystAgent } from './agents/logAnalyst.js';
+import { runDeadCodeHunterAgent } from './agents/deadCodeHunter.js';
+import { checkBudget } from './agents/supervisor.js';
+
+async function runCycle(startedAtMs: number): Promise<void> {
+  const config = loadConfig();
+  let state = loadLedger();
+  setRunLogFile(state.runId);
+
+  if (Object.keys(state.completedSteps).length > 0) {
+    state.crashesDetected += 1;
+    state = saveLedger(state);
+    logStep('ORCHESTRATOR', 'RESUME', `Resumed run ${state.runId} from ledger`);
+  }
+
+  if (config.features.supervisor && !checkBudget(state, config, startedAtMs)) {
+    return;
+  }
+
+  state = await runReconAgent(state, config);
+  state = await runAttackerAgent(state, config);
+  state = await runTriageAgent(state);
+  state = await runFixerAgent(state, config);
+  state = await runVerifierAgent(state, config);
+
+  if (config.features.logAnalyst) {
+    state = await runLogAnalystAgent(state);
+  }
+  if (config.features.deadCode) {
+    state = await runDeadCodeHunterAgent(state);
+  }
+
+  await runReporterAgent(state, config);
+}
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function main(): Promise<void> {
+  if (process.argv.includes('--reset')) {
+    saveLedger(createInitialLedger());
+  }
+
+  const startedAtMs = Date.now();
+  const longRun = process.argv.includes('--long-run');
+  const sixHoursMs = 6 * 60 * 60 * 1000;
+
+  if (!longRun) {
+    await runCycle(startedAtMs);
+    return;
+  }
+
+  logStep('ORCHESTRATOR', 'LONG_RUN', 'Starting 6-hour --long-run mode');
+  while (Date.now() - startedAtMs < sixHoursMs) {
+    await runCycle(startedAtMs);
+    saveLedger(createInitialLedger());
+    await sleep(30 * 60 * 1000);
+  }
+}
+
+main().catch((err) => {
+  logStep('ORCHESTRATOR', 'FATAL', err instanceof Error ? err.message : String(err));
+  process.exitCode = 1;
+});
+

@@ -1,0 +1,46 @@
+import { FindingRecord, isStepCompleted, LedgerState, markStepCompleted, saveLedger } from '../ledger.js';
+import { logStep } from '../logger.js';
+
+const RISKY_KEYWORDS = ['auth', 'payment', 'billing', 'migration', 'jwt', 'crypto'];
+
+export function evaluateFindingRisk(finding: FindingRecord): { decision: 'APPROVED' | 'REFUSED'; reason: string } {
+  const haystack = `${finding.title} ${finding.component} ${finding.category}`.toLowerCase();
+  const matched = RISKY_KEYWORDS.find((kw) => haystack.includes(kw));
+
+  if (matched) {
+    return {
+      decision: 'REFUSED',
+      reason: `High-risk area ("${matched}"): requires human review rather than autonomous patching.`,
+    };
+  }
+
+  return {
+    decision: 'APPROVED',
+    reason: 'Low-risk, localized change suitable for automated Tirion fix and verification.',
+  };
+}
+
+export async function runTriageAgent(state: LedgerState): Promise<LedgerState> {
+  let current = state;
+
+  for (const finding of current.findings) {
+    if (isStepCompleted(current, finding.id, 'TRIAGE')) {
+      logStep('TRIAGE', 'RESUME', `resumed finding ${finding.id} at step 3 of 6 (TRIAGE already completed)`);
+      continue;
+    }
+
+    const { decision, reason } = evaluateFindingRisk(finding);
+    finding.triageDecision = decision;
+    finding.triageReason = reason;
+    if (decision === 'REFUSED') {
+      finding.status = 'REFUSED';
+    }
+
+    logStep('TRIAGE', decision, `${finding.id}: ${reason}`);
+    current = saveLedger(current);
+    current = markStepCompleted(current, finding.id, 'TRIAGE', decision);
+  }
+
+  return current;
+}
+

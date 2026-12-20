@@ -1,0 +1,22 @@
+{
+  "target": "http://localhost:3000/",
+  "scannedAt": "2026-12-20T10:20:53.961Z",
+  "routes": [
+    "/",
+    "/#/login",
+    "/#/search",
+    "/#/basket"
+  ],
+  "apis": [
+    "/rest/user/login",
+    "/rest/products/search",
+    "/api/Feedbacks",
+    "/api/Users"
+  ],
+  "techStack": [
+    "Node.js",
+    "Express",
+    "Angular",
+    "live-sandbox"
+  ]
+}
