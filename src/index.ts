@@ -1,4 +1,6 @@
 import 'dotenv/config';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 import { loadConfig } from './config.js';
 import { createInitialLedger, loadLedger, saveLedger } from './ledger.js';
 import { logStep, setRunLogFile } from './logger.js';
@@ -11,6 +13,17 @@ import { runReporterAgent } from './agents/reporter.js';
 import { runLogAnalystAgent } from './agents/logAnalyst.js';
 import { runDeadCodeHunterAgent } from './agents/deadCodeHunter.js';
 import { checkBudget } from './agents/supervisor.js';
+
+const execFileAsync = promisify(execFile);
+
+async function manageDockerSandbox(action: 'up' | 'down'): Promise<void> {
+  if (process.env.USE_DOCKER_SANDBOX !== 'true') {
+    return;
+  }
+  const args = action === 'up' ? ['compose', 'up', '-d'] : ['compose', 'down'];
+  logStep('SANDBOX', action.toUpperCase(), `Running docker ${args.join(' ')}`);
+  await execFileAsync('docker', args, { timeout: 60000, windowsHide: true });
+}
 
 async function runCycle(startedAtMs: number): Promise<void> {
   const config = loadConfig();
@@ -27,20 +40,25 @@ async function runCycle(startedAtMs: number): Promise<void> {
     return;
   }
 
-  state = await runReconAgent(state, config);
-  state = await runAttackerAgent(state, config);
-  state = await runTriageAgent(state);
-  state = await runFixerAgent(state, config);
-  state = await runVerifierAgent(state, config);
+  await manageDockerSandbox('up');
+  try {
+    state = await runReconAgent(state, config);
+    state = await runAttackerAgent(state, config);
+    state = await runTriageAgent(state);
+    state = await runFixerAgent(state, config);
+    state = await runVerifierAgent(state, config);
 
-  if (config.features.logAnalyst) {
-    state = await runLogAnalystAgent(state);
-  }
-  if (config.features.deadCode) {
-    state = await runDeadCodeHunterAgent(state);
-  }
+    if (config.features.logAnalyst) {
+      state = await runLogAnalystAgent(state);
+    }
+    if (config.features.deadCode) {
+      state = await runDeadCodeHunterAgent(state);
+    }
 
-  await runReporterAgent(state, config);
+    await runReporterAgent(state, config);
+  } finally {
+    await manageDockerSandbox('down');
+  }
 }
 
 function sleep(ms: number): Promise<void> {
