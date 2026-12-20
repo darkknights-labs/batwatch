@@ -1,9 +1,18 @@
 import { logStep } from './logger.js';
 
-export const ALLOWED_TARGETS = new Set<string>(['http://localhost:3000']);
+export function getAllowedTargets(): Set<string> {
+  const raw = process.env.ALLOWED_ORIGINS || 'http://localhost:3000';
+  return new Set(
+    raw
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean)
+  );
+}
 
 export interface NightShiftConfig {
   targetUrl: string;
+  targetRepoPath: string;
   maxTokensPerNight: number;
   maxDurationMs: number;
   dryRun: boolean;
@@ -32,8 +41,9 @@ export function assertAllowedTarget(rawUrl: string): string {
   }
 
   const origin = parsed.origin;
-  if (!ALLOWED_TARGETS.has(origin)) {
-    const msg = `Blocked request to disallowed host "${origin}". Only http://localhost:3000 is permitted.`;
+  const allowedTargets = getAllowedTargets();
+  if (!allowedTargets.has(origin)) {
+    const msg = `Blocked request to disallowed host "${origin}". Allowed: ${Array.from(allowedTargets).join(', ')}`;
     logStep('SECURITY', 'ALLOWLIST_BLOCK', msg);
     throw new Error(msg);
   }
@@ -47,6 +57,7 @@ export function loadConfig(): NightShiftConfig {
 
   return {
     targetUrl,
+    targetRepoPath: process.env.TARGET_REPO_PATH || process.cwd(),
     maxTokensPerNight: Number(process.env.MAX_TOKENS_PER_NIGHT || 200000),
     maxDurationMs: Number(process.env.MAX_DURATION_MS || 21600000),
     dryRun: process.env.DRY_RUN !== 'false',

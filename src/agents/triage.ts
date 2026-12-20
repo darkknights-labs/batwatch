@@ -3,6 +3,13 @@ import { logStep } from '../logger.js';
 
 const RISKY_KEYWORDS = ['auth', 'payment', 'billing', 'migration', 'jwt', 'crypto'];
 
+const SEVERITY_RANK: Record<FindingRecord['severity'], number> = {
+  CRITICAL: 0,
+  HIGH: 1,
+  MEDIUM: 2,
+  LOW: 3,
+};
+
 export function evaluateFindingRisk(finding: FindingRecord): { decision: 'APPROVED' | 'REFUSED'; reason: string } {
   const haystack = `${finding.title} ${finding.component} ${finding.category}`.toLowerCase();
   const matched = RISKY_KEYWORDS.find((kw) => haystack.includes(kw));
@@ -22,6 +29,7 @@ export function evaluateFindingRisk(finding: FindingRecord): { decision: 'APPROV
 
 export async function runTriageAgent(state: LedgerState): Promise<LedgerState> {
   let current = state;
+  current.findings.sort((a, b) => SEVERITY_RANK[a.severity] - SEVERITY_RANK[b.severity]);
 
   for (const finding of current.findings) {
     if (isStepCompleted(current, finding.id, 'TRIAGE')) {

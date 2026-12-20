@@ -37,6 +37,47 @@ function writeVerificationScript(finding: FindingRecord, targetUrl: string): str
   return `exploits/${finding.id}.sh`;
 }
 
+function mapSonarSeverity(sev: string): FindingRecord['severity'] {
+  if (sev === 'BLOCKER' || sev === 'CRITICAL') return 'CRITICAL';
+  if (sev === 'MAJOR') return 'HIGH';
+  if (sev === 'MINOR') return 'MEDIUM';
+  return 'LOW';
+}
+
+async function fetchSonarFindings(config: NightShiftConfig): Promise<FindingRecord[] | null> {
+  if (!config.sonarToken || !config.sonarProjectKey) {
+    return null;
+  }
+
+  const url = new URL(`${config.sonarHostUrl}/api/issues/search`);
+  url.searchParams.set('componentKeys', config.sonarProjectKey);
+  url.searchParams.set('statuses', 'OPEN,CONFIRMED,REOPENED');
+  url.searchParams.set('ps', '10');
+
+  const encoded = Buffer.from(`${config.sonarToken}:`).toString('base64');
+  const res = await fetch(url, {
+    headers: { Authorization: `Basic ${encoded}`, Accept: 'application/json' },
+  });
+  if (!res.ok) {
+    return null;
+  }
+
+  const data = (await res.json()) as {
+    issues?: Array<{ key: string; message: string; type: string; severity: string; component: string }>;
+  };
+  const issues = data.issues || [];
+  return issues.map((issue, idx) => ({
+    id: `SONAR-${idx + 1}`,
+    title: issue.message,
+    category: issue.type.toLowerCase(),
+    severity: mapSonarSeverity(issue.severity),
+    component: issue.component.split(':').pop() || issue.component,
+    description: `${issue.message} (SonarQube key: ${issue.key})`,
+    status: 'OPEN',
+    retries: 0,
+  }));
+}
+
 export async function runAttackerAgent(state: LedgerState, config: NightShiftConfig): Promise<LedgerState> {
   if (isStepCompleted(state, 'GLOBAL', 'ATTACK')) {
     logStep('ATTACKER', 'RESUME', 'resumed GLOBAL at step 2 of 6 (ATTACK already completed)');
@@ -46,7 +87,8 @@ export async function runAttackerAgent(state: LedgerState, config: NightShiftCon
   const target = assertAllowedTarget(config.targetUrl);
   logStep('ATTACKER', 'START', `Running sandboxed security checks against ${target}`);
 
-  const candidateFindings: FindingRecord[] = [
+  const sonarFindings = await fetchSonarFindings(config);
+  const candidateFindings: FindingRecord[] = sonarFindings && sonarFindings.length > 0 ? sonarFindings : [
     {
       id: 'FIND-001',
       title: 'Missing security headers on /api/Feedbacks',

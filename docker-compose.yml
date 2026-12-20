@@ -1,9 +1,11 @@
 services:
   sandbox-target:
-    image: bkimminich/juice-shop:latest
-    container_name: redblue-sandbox-juice-shop
+    image: node:22-alpine
+    container_name: redblue-sandbox-target
+    working_dir: /app
+    volumes:
+      - ${TARGET_REPO_PATH:-../ArthaLens.ai}:/app
     ports:
       - "3000:3000"
-    environment:
-      - NODE_ENV=unsafe
+    command: sh -c "npm install && npm start"
     restart: unless-stopped

@@ -1,6 +1,6 @@
 {
   "target": "http://localhost:3000/",
-  "scannedAt": "2026-12-20T10:20:53.961Z",
+  "scannedAt": "2026-12-20T17:53:01.849Z",
   "routes": [
     "/",
     "/#/login",
@@ -17,6 +17,6 @@
     "Node.js",
     "Express",
     "Angular",
-    "live-sandbox"
+    "offline-sandbox"
   ]
 }

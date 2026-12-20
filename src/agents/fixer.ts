@@ -36,8 +36,19 @@ export async function runFixerAgent(state: LedgerState, config: NightShiftConfig
       logStep('FIXER', 'DRY_RUN', `Simulated git worktree ${branch} + tirion --prompt for ${finding.id}`);
     } else {
       const prompt = buildTirionPrompt(finding);
-      await execFileAsync(config.tirionBin, ['--prompt', prompt], { timeout: 120000, windowsHide: true });
-      logStep('FIXER', 'TIRION_APPLIED', `Applied Tirion fix on branch ${branch} for ${finding.id}`);
+      try {
+        await execFileAsync(config.tirionBin, ['--prompt', prompt], {
+          cwd: config.targetRepoPath,
+          timeout: 600000,
+          windowsHide: true,
+        });
+        logStep('FIXER', 'TIRION_APPLIED', `Applied Tirion fix on branch ${branch} for ${finding.id}`);
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        finding.status = 'NEEDS_HUMAN';
+        current.notes.push(`${finding.id}: Tirion failed or timed out (${msg.slice(0, 120)})`);
+        logStep('FIXER', 'FAILED', `Tirion failed for ${finding.id}; marked NEEDS_HUMAN`);
+      }
     }
 
     current = saveLedger(current);

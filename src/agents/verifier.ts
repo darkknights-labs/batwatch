@@ -74,9 +74,31 @@ export async function runVerifierAgent(state: LedgerState, config: NightShiftCon
 
     if (allChecksPassed(result)) {
       finding.status = 'FIXED';
-      finding.prUrl = `https://github.com/example/redblue-night-shift/pull/${finding.id.toLowerCase()}`;
+      if (config.dryRun) {
+        finding.prUrl = `https://github.com/example/redblue-night-shift/pull/${finding.id.toLowerCase()}`;
+      } else {
+        try {
+          const { stdout } = await execFileAsync(
+            'gh',
+            [
+              'pr',
+              'create',
+              '--title',
+              `fix(${finding.id}): ${finding.title}`,
+              '--body',
+              `Automated fix by Tirion + Omega.\n\n- Unit tests: passed\n- SonarQube gate: passed\n- Exploit replay: FAIL_BLOCKED`,
+              '--head',
+              finding.branch || `fix/${finding.id.toLowerCase()}`,
+            ],
+            { cwd: config.targetRepoPath, timeout: 30000, windowsHide: true }
+          );
+          finding.prUrl = stdout.trim();
+        } catch (err) {
+          finding.prUrl = `PR creation skipped (${err instanceof Error ? err.message : String(err)})`;
+        }
+      }
       current.sonarGateStatus = 'OK';
-      logStep('VERIFIER', 'PR_OPENED', `All 3 checks passed for ${finding.id}; opened PR ${finding.prUrl} (never auto-merged)`);
+      logStep('VERIFIER', 'PR_OPENED', `All 3 checks passed for ${finding.id}; PR: ${finding.prUrl} (never auto-merged)`);
     } else {
       finding.status = 'NEEDS_HUMAN';
       logStep('VERIFIER', 'NEEDS_HUMAN', `Verification failed for ${finding.id} after retry`, { ...result });
