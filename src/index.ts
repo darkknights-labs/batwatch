@@ -23,6 +23,23 @@ async function manageDockerSandbox(action: 'up' | 'down'): Promise<void> {
   const args = action === 'up' ? ['compose', 'up', '-d'] : ['compose', 'down'];
   logStep('SANDBOX', action.toUpperCase(), `Running docker ${args.join(' ')}`);
   await execFileAsync('docker', args, { timeout: 60000, windowsHide: true });
+
+  if (action === 'up') {
+    const target = process.env.TARGET_URL || 'http://localhost:3000';
+    for (let i = 0; i < 15; i += 1) {
+      try {
+        const res = await fetch(target);
+        if (res.ok || res.status < 500) {
+          logStep('SANDBOX', 'READY', `Sandbox responded at ${target}`);
+          return;
+        }
+      } catch {
+        // wait and retry
+      }
+      await new Promise((r) => setTimeout(r, 2000));
+    }
+    logStep('SANDBOX', 'TIMEOUT', `Sandbox did not respond at ${target} within 30s`);
+  }
 }
 
 async function runCycle(startedAtMs: number): Promise<void> {

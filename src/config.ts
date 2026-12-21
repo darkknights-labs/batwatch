@@ -13,6 +13,8 @@ export function getAllowedTargets(): Set<string> {
 export interface NightShiftConfig {
   targetUrl: string;
   targetRepoPath: string;
+  seedTest: boolean;
+  sandboxMode: boolean;
   maxTokensPerNight: number;
   maxDurationMs: number;
   dryRun: boolean;
@@ -55,12 +57,21 @@ export function loadConfig(): NightShiftConfig {
   const targetUrl = process.env.TARGET_URL || 'http://localhost:3000';
   assertAllowedTarget(targetUrl);
 
+  const dryRunFlag = process.argv.includes('--dry-run');
+  const seedTest = process.argv.includes('--seed-test');
+  const sandboxMode = process.argv.includes('--sandbox');
+
+  const effectiveTargetUrl = sandboxMode ? 'http://localhost:3000' : targetUrl;
+  assertAllowedTarget(effectiveTargetUrl);
+
   return {
-    targetUrl,
-    targetRepoPath: process.env.TARGET_REPO_PATH || process.cwd(),
+    targetUrl: effectiveTargetUrl,
+    targetRepoPath: sandboxMode ? process.cwd() : (process.env.TARGET_REPO_PATH || process.cwd()),
+    seedTest,
+    sandboxMode,
     maxTokensPerNight: Number(process.env.MAX_TOKENS_PER_NIGHT || 200000),
     maxDurationMs: Number(process.env.MAX_DURATION_MS || 21600000),
-    dryRun: process.env.DRY_RUN !== 'false',
+    dryRun: dryRunFlag ? true : (sandboxMode ? false : process.env.DRY_RUN !== 'false'),
     tirionBin: process.env.TIRION_BIN || 'tirion',
     sonarHostUrl: process.env.SONAR_HOST_URL || 'https://sonarcloud.io',
     sonarProjectKey: process.env.SONAR_PROJECT_KEY || 'redblue-night-shift',

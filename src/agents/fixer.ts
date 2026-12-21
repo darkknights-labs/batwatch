@@ -36,18 +36,29 @@ export async function runFixerAgent(state: LedgerState, config: NightShiftConfig
       logStep('FIXER', 'DRY_RUN', `Simulated git worktree ${branch} + tirion --prompt for ${finding.id}`);
     } else {
       const prompt = buildTirionPrompt(finding);
+      const startMs = Date.now();
       try {
-        await execFileAsync(config.tirionBin, ['--prompt', prompt], {
+        const { stdout, stderr } = await execFileAsync(config.tirionBin, ['--prompt', prompt], {
           cwd: config.targetRepoPath,
           timeout: 600000,
           windowsHide: true,
         });
-        logStep('FIXER', 'TIRION_APPLIED', `Applied Tirion fix on branch ${branch} for ${finding.id}`);
-      } catch (err) {
-        const msg = err instanceof Error ? err.message : String(err);
+        const durationMs = Date.now() - startMs;
+        logStep('FIXER', 'TIRION_APPLIED', `Applied Tirion fix for ${finding.id} in ${durationMs}ms`, {
+          stdout: stdout.slice(0, 200),
+          stderr: stderr.slice(0, 200),
+        });
+      } catch (err: unknown) {
+        const durationMs = Date.now() - startMs;
+        const execErr = err as { code?: number | string; stderr?: string; stdout?: string; message?: string };
+        const detail = `exit=${execErr.code ?? 'unknown'} duration=${durationMs}ms`;
         finding.status = 'NEEDS_HUMAN';
-        current.notes.push(`${finding.id}: Tirion failed or timed out (${msg.slice(0, 120)})`);
-        logStep('FIXER', 'FAILED', `Tirion failed for ${finding.id}; marked NEEDS_HUMAN`);
+        current.notes.push(`${finding.id}: Tirion failed (${detail})`);
+        logStep('FIXER', 'FAILED', `Tirion failed for ${finding.id}; marked NEEDS_HUMAN`, {
+          detail,
+          stdout: execErr.stdout || '',
+          stderr: execErr.stderr || execErr.message || '',
+        });
       }
     }
 

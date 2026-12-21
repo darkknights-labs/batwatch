@@ -1,6 +1,11 @@
 {
+<<<<<<< HEAD
   "target": "http://localhost:3000/",
   "scannedAt": "2026-12-21T19:51:27.162Z",
+=======
+  "target": "http://localhost:5173/",
+  "scannedAt": "2026-12-21T19:44:29.558Z",
+>>>>>>> 61b232573027f382b19860d0c178909cbbfa7d7f
   "routes": [
     "/",
     "/#/login",
@@ -8,15 +13,16 @@
     "/#/basket"
   ],
   "apis": [
-    "/rest/user/login",
-    "/rest/products/search",
-    "/api/Feedbacks",
-    "/api/Users"
+    "/ (unreachable)"
   ],
   "techStack": [
     "Node.js",
     "Express",
+<<<<<<< HEAD
     "Angular",
+=======
+    "Python/FastAPI",
+>>>>>>> 61b232573027f382b19860d0c178909cbbfa7d7f
     "offline-sandbox"
   ]
 }

@@ -44,7 +44,8 @@ export async function runTriageAgent(state: LedgerState): Promise<LedgerState> {
       finding.status = 'REFUSED';
     }
 
-    logStep('TRIAGE', decision, `${finding.id}: ${reason}`);
+    const sourceLabel = finding.source || 'red-team';
+    logStep('TRIAGE', decision, `[source: ${sourceLabel}] ${finding.id}: ${reason}`);
     current = saveLedger(current);
     current = markStepCompleted(current, finding.id, 'TRIAGE', decision);
   }

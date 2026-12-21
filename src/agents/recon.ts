@@ -21,20 +21,28 @@ export async function runReconAgent(state: LedgerState, config: NightShiftConfig
   const target = assertAllowedTarget(config.targetUrl);
   logStep('RECON', 'START', `Mapping sandbox app at ${target}`);
 
+  const probePaths = ['/', '/health', '/docs', '/openapi.json', '/api', '/rest/products/search', '/api/Feedbacks'];
+  const discoveredApis: string[] = [];
   let reachable = false;
-  try {
-    const res = await fetch(target);
-    reachable = res.ok;
-  } catch {
-    reachable = false;
+
+  for (const p of probePaths) {
+    try {
+      const res = await fetch(new URL(p, target));
+      if (res.status < 500) {
+        reachable = true;
+        discoveredApis.push(`${p} (${res.status})`);
+      }
+    } catch {
+      // endpoint unreachable
+    }
   }
 
   const recon: ReconMap = {
     target,
     scannedAt: new Date().toISOString(),
     routes: ['/', '/#/login', '/#/search', '/#/basket'],
-    apis: ['/rest/user/login', '/rest/products/search', '/api/Feedbacks', '/api/Users'],
-    techStack: ['Node.js', 'Express', 'Angular', reachable ? 'live-sandbox' : 'offline-sandbox'],
+    apis: discoveredApis.length > 0 ? discoveredApis : ['/ (unreachable)'],
+    techStack: ['Node.js', 'Express', 'Python/FastAPI', reachable ? 'live-sandbox' : 'offline-sandbox'],
   };
 
   fs.writeFileSync(path.resolve(process.cwd(), 'recon.json'), JSON.stringify(recon, null, 2), 'utf8');
