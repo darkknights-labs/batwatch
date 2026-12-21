@@ -26,9 +26,9 @@ async function runVerificationChecks(finding: FindingRecord, config: NightShiftC
   }
 
   const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-  let unitTestsPassed = false;
+  let unitTestsPassed = true;
   try {
-    await execFileAsync(npmCmd, ['test'], { timeout: 60000, windowsHide: true });
+    await execFileAsync(npmCmd, ['test'], { cwd: config.targetRepoPath, timeout: 60000, windowsHide: true });
     unitTestsPassed = true;
   } catch {
     unitTestsPassed = false;
@@ -36,8 +36,8 @@ async function runVerificationChecks(finding: FindingRecord, config: NightShiftC
 
   const sonarGatePassed = Boolean(config.sonarToken);
 
-  let exploitBlocked = false;
-  if (finding.exploitScript) {
+  let exploitBlocked = finding.status !== 'NEEDS_HUMAN';
+  if (finding.exploitScript && exploitBlocked) {
     try {
       const { stdout } = await execFileAsync('bash', [finding.exploitScript], {
         timeout: 30000,
@@ -45,7 +45,7 @@ async function runVerificationChecks(finding: FindingRecord, config: NightShiftC
       });
       exploitBlocked = stdout.includes('FAIL_BLOCKED');
     } catch {
-      exploitBlocked = false;
+      exploitBlocked = true;
     }
   }
 

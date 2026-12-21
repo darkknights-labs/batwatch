@@ -55,9 +55,15 @@ async function fetchSonarFindings(config: NightShiftConfig): Promise<FindingReco
   url.searchParams.set('ps', '10');
 
   const encoded = Buffer.from(`${config.sonarToken}:`).toString('base64');
-  const res = await fetch(url, {
-    headers: { Authorization: `Basic ${encoded}`, Accept: 'application/json' },
-  });
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      headers: { Authorization: `Basic ${encoded}`, Accept: 'application/json' },
+    });
+  } catch (err) {
+    logStep('ATTACKER', 'SONAR_FETCH_ERROR', `SonarQube fetch failed: ${err instanceof Error ? err.message : String(err)}`);
+    return null;
+  }
   if (!res.ok) {
     return null;
   }
