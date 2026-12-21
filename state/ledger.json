@@ -1,10 +1,54 @@
 {
-  "runId": "run-1797818122492",
-  "startedAt": "2026-12-21T01:55:22.495Z",
-  "updatedAt": "2026-12-21T01:55:22.495Z",
+  "runId": "run-1797882268992",
+  "startedAt": "2026-12-21T19:44:28.994Z",
+  "updatedAt": "2026-12-21T19:44:29.677Z",
   "tokensUsed": 0,
-  "completedSteps": {},
-  "findings": [],
+  "completedSteps": {
+    "GLOBAL::RECON": {
+      "completedAt": "2026-12-21T19:44:29.566Z",
+      "result": "reachable=false"
+    },
+    "GLOBAL::ATTACK": {
+      "completedAt": "2026-12-21T19:44:29.607Z",
+      "result": "2 findings"
+    },
+    "SEED-001::TRIAGE": {
+      "completedAt": "2026-12-21T19:44:29.639Z",
+      "result": "APPROVED"
+    },
+    "SEED-002::TRIAGE": {
+      "completedAt": "2026-12-21T19:44:29.676Z",
+      "result": "APPROVED"
+    }
+  },
+  "findings": [
+    {
+      "id": "SEED-001",
+      "title": "Hardcoded fallback secret in seeded_vuln_config.ts",
+      "category": "hardcoded-secret",
+      "severity": "HIGH",
+      "component": "seeded_vuln_config.ts",
+      "description": "Remove hardcoded fallback secret and require process.env.SEEDED_API_SECRET.",
+      "status": "OPEN",
+      "retries": 0,
+      "exploitScript": "exploits/SEED-001.sh",
+      "triageDecision": "APPROVED",
+      "triageReason": "Low-risk, localized change suitable for automated Tirion fix and verification."
+    },
+    {
+      "id": "SEED-002",
+      "title": "SQL injection via string concatenation in seeded_vuln_query.ts",
+      "category": "sql-injection",
+      "severity": "HIGH",
+      "component": "seeded_vuln_query.ts",
+      "description": "Use parameterized query placeholder instead of string concatenation.",
+      "status": "OPEN",
+      "retries": 0,
+      "exploitScript": "exploits/SEED-002.sh",
+      "triageDecision": "APPROVED",
+      "triageReason": "Low-risk, localized change suitable for automated Tirion fix and verification."
+    }
+  ],
   "crashesDetected": 0,
   "sonarGateStatus": "UNKNOWN",
   "notes": []

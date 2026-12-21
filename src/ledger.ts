@@ -14,6 +14,7 @@ export interface FindingRecord {
   title: string;
   category: string;
   severity: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
+  source?: 'red-team' | 'sonar';
   component: string;
   description: string;
   exploitScript?: string;

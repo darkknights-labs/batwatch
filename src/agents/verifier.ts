@@ -9,6 +9,7 @@ const execFileAsync = promisify(execFile);
 export interface VerificationResult {
   unitTestsPassed: boolean;
   sonarGatePassed: boolean;
+  sonarGateStatus?: string;
   exploitBlocked: boolean;
 }
 
@@ -34,7 +35,25 @@ async function runVerificationChecks(finding: FindingRecord, config: NightShiftC
     unitTestsPassed = false;
   }
 
-  const sonarGatePassed = Boolean(config.sonarToken);
+  let sonarGatePassed = false;
+  let sonarGateStatus = 'UNKNOWN (no SONAR_TOKEN)';
+  if (config.sonarToken && config.sonarProjectKey) {
+    try {
+      const url = new URL(`${config.sonarHostUrl}/api/qualitygates/project_status`);
+      url.searchParams.set('projectKey', config.sonarProjectKey);
+      const encoded = Buffer.from(`${config.sonarToken}:`).toString('base64');
+      const res = await fetch(url, { headers: { Authorization: `Basic ${encoded}`, Accept: 'application/json' } });
+      if (res.ok) {
+        const data = (await res.json()) as { projectStatus?: { status?: string } };
+        sonarGateStatus = data.projectStatus?.status || 'UNKNOWN';
+        sonarGatePassed = sonarGateStatus === 'OK';
+      } else {
+        sonarGateStatus = `UNKNOWN (HTTP ${res.status})`;
+      }
+    } catch (err) {
+      sonarGateStatus = `UNKNOWN (${err instanceof Error ? err.message : String(err)})`;
+    }
+  }
 
   let exploitBlocked = finding.status !== 'NEEDS_HUMAN';
   if (finding.exploitScript && exploitBlocked) {
@@ -49,7 +68,7 @@ async function runVerificationChecks(finding: FindingRecord, config: NightShiftC
     }
   }
 
-  return { unitTestsPassed, sonarGatePassed, exploitBlocked };
+  return { unitTestsPassed, sonarGatePassed, sonarGateStatus, exploitBlocked };
 }
 
 export async function runVerifierAgent(state: LedgerState, config: NightShiftConfig): Promise<LedgerState> {

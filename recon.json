@@ -1,6 +1,6 @@
 {
   "target": "http://localhost:5173/",
-  "scannedAt": "2026-12-21T01:13:48.361Z",
+  "scannedAt": "2026-12-21T19:44:29.558Z",
   "routes": [
     "/",
     "/#/login",
@@ -8,15 +8,12 @@
     "/#/basket"
   ],
   "apis": [
-    "/rest/user/login",
-    "/rest/products/search",
-    "/api/Feedbacks",
-    "/api/Users"
+    "/ (unreachable)"
   ],
   "techStack": [
     "Node.js",
     "Express",
-    "Angular",
-    "live-sandbox"
+    "Python/FastAPI",
+    "offline-sandbox"
   ]
 }

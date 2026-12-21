@@ -61,8 +61,9 @@ async function fetchSonarFindings(config: NightShiftConfig): Promise<FindingReco
       headers: { Authorization: `Basic ${encoded}`, Accept: 'application/json' },
     });
   } catch (err) {
-    logStep('ATTACKER', 'SONAR_FETCH_ERROR', `SonarQube fetch failed: ${err instanceof Error ? err.message : String(err)}`);
-    return null;
+    const msg = `SonarQube fetch failed: ${err instanceof Error ? err.message : String(err)}`;
+    logStep('ATTACKER', 'SONAR_FETCH_ERROR', msg);
+    throw new Error(msg);
   }
   if (!res.ok) {
     return null;
@@ -93,8 +94,32 @@ export async function runAttackerAgent(state: LedgerState, config: NightShiftCon
   const target = assertAllowedTarget(config.targetUrl);
   logStep('ATTACKER', 'START', `Running sandboxed security checks against ${target}`);
 
-  const sonarFindings = await fetchSonarFindings(config);
-  const candidateFindings: FindingRecord[] = sonarFindings && sonarFindings.length > 0 ? sonarFindings : [
+  const sonarFindings = config.seedTest ? null : await fetchSonarFindings(config);
+  const seededFindings: FindingRecord[] = [
+    {
+      id: 'SEED-001',
+      title: 'Hardcoded fallback secret in seeded_vuln_config.ts',
+      category: 'hardcoded-secret',
+      severity: 'HIGH',
+      component: 'seeded_vuln_config.ts',
+      description: 'Remove hardcoded fallback secret and require process.env.SEEDED_API_SECRET.',
+      status: 'OPEN',
+      retries: 0,
+    },
+    {
+      id: 'SEED-002',
+      title: 'SQL injection via string concatenation in seeded_vuln_query.ts',
+      category: 'sql-injection',
+      severity: 'HIGH',
+      component: 'seeded_vuln_query.ts',
+      description: 'Use parameterized query placeholder instead of string concatenation.',
+      status: 'OPEN',
+      retries: 0,
+    },
+  ];
+  const candidateFindings: FindingRecord[] = config.seedTest
+    ? seededFindings
+    : (sonarFindings && sonarFindings.length > 0 ? sonarFindings : [
     {
       id: 'FIND-001',
       title: 'Missing security headers on /api/Feedbacks',
@@ -125,7 +150,7 @@ export async function runAttackerAgent(state: LedgerState, config: NightShiftCon
       status: 'OPEN',
       retries: 0,
     },
-  ];
+  ]);
 
   const recorded: FindingRecord[] = candidateFindings.map((f) => ({
     ...f,
