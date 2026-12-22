@@ -27,13 +27,20 @@ export function evaluateFindingRisk(finding: FindingRecord): { decision: 'APPROV
   };
 }
 
-export async function runTriageAgent(state: LedgerState): Promise<LedgerState> {
+export async function runTriageAgent(state: LedgerState, maxFindings?: number): Promise<LedgerState> {
   let current = state;
   current.findings.sort((a, b) => SEVERITY_RANK[a.severity] - SEVERITY_RANK[b.severity]);
 
+  let approvedCount = 0;
   for (const finding of current.findings) {
     if (isStepCompleted(current, finding.id, 'TRIAGE')) {
       logStep('TRIAGE', 'RESUME', `resumed finding ${finding.id} at step 3 of 6 (TRIAGE already completed)`);
+      if (finding.triageDecision === 'APPROVED') approvedCount += 1;
+      continue;
+    }
+
+    if (maxFindings !== undefined && approvedCount >= maxFindings) {
+      logStep('TRIAGE', 'DEFERRED', `${finding.id}: deferred (maxFindings=${maxFindings} reached)`);
       continue;
     }
 
@@ -42,6 +49,8 @@ export async function runTriageAgent(state: LedgerState): Promise<LedgerState> {
     finding.triageReason = reason;
     if (decision === 'REFUSED') {
       finding.status = 'REFUSED';
+    } else {
+      approvedCount += 1;
     }
 
     const sourceLabel = finding.source || 'red-team';

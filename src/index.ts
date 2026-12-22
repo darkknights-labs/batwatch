@@ -7,6 +7,7 @@ import { logStep, setRunLogFile } from './logger.js';
 import { runReconAgent } from './agents/recon.js';
 import { runAttackerAgent } from './agents/attacker.js';
 import { runTriageAgent } from './agents/triage.js';
+import { runRemediationArchitectAgent } from './agents/remediationArchitect.js';
 import { runFixerAgent } from './agents/fixer.js';
 import { runVerifierAgent } from './agents/verifier.js';
 import { runReporterAgent } from './agents/reporter.js';
@@ -61,7 +62,8 @@ async function runCycle(startedAtMs: number): Promise<void> {
   try {
     state = await runReconAgent(state, config);
     state = await runAttackerAgent(state, config);
-    state = await runTriageAgent(state);
+    state = await runTriageAgent(state, config.maxFindings);
+    state = await runRemediationArchitectAgent(state, config);
     state = await runFixerAgent(state, config);
     state = await runVerifierAgent(state, config);
 

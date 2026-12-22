@@ -619,7 +619,7 @@ export async function runReporterAgent(state: LedgerState, config: NightShiftCon
   }
 
   if (config.telegramBotToken && config.telegramChatId) {
-    await fetch(`https://api.telegram.org/bot${config.telegramBotToken}/sendMessage`, {
+    const res = await fetch(`https://api.telegram.org/bot${config.telegramBotToken}/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -627,7 +627,12 @@ export async function runReporterAgent(state: LedgerState, config: NightShiftCon
         text: md.slice(0, 4000),
       }),
     });
-    logStep('REPORTER', 'TELEGRAM', 'Posted morning report to Telegram');
+    if (!res.ok) {
+      const errText = await res.text();
+      logStep('REPORTER', 'TELEGRAM_ERROR', `Telegram API failed (${res.status}): ${errText}`);
+    } else {
+      logStep('REPORTER', 'TELEGRAM', 'Posted morning report to Telegram');
+    }
   }
 
   return markStepCompleted(state, 'GLOBAL', 'REPORT', mdPath);

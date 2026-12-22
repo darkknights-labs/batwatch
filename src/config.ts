@@ -53,6 +53,7 @@ export interface NightShiftConfig {
   targetRepoPath: string;
   seedTest: boolean;
   sandboxMode: boolean;
+  maxFindings?: number;
   maxTokensPerNight: number;
   maxDurationMs: number;
   dryRun: boolean;
@@ -91,6 +92,20 @@ export function assertAllowedTarget(rawUrl: string): string {
   return parsed.toString();
 }
 
+export function parseMaxFindings(argv: string[] = process.argv): number | undefined {
+  const idx = argv.indexOf('--max-findings');
+  if (idx !== -1 && argv[idx + 1]) {
+    const n = Number(argv[idx + 1]);
+    return Number.isInteger(n) && n > 0 ? n : undefined;
+  }
+  const eq = argv.find((a) => a.startsWith('--max-findings='));
+  if (eq) {
+    const n = Number(eq.split('=')[1]);
+    return Number.isInteger(n) && n > 0 ? n : undefined;
+  }
+  return undefined;
+}
+
 export function loadConfig(): NightShiftConfig {
   const targetUrl = process.env.TARGET_URL || 'http://localhost:3000';
   assertAllowedTarget(targetUrl);
@@ -107,6 +122,7 @@ export function loadConfig(): NightShiftConfig {
     targetRepoPath: sandboxMode ? process.cwd() : (process.env.TARGET_REPO_PATH || process.cwd()),
     seedTest,
     sandboxMode,
+    maxFindings: parseMaxFindings(),
     maxTokensPerNight: Number(process.env.MAX_TOKENS_PER_NIGHT || 200000),
     maxDurationMs: Number(process.env.MAX_DURATION_MS || 21600000),
     dryRun: dryRunFlag ? true : (sandboxMode ? false : process.env.DRY_RUN !== 'false'),

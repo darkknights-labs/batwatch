@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { assertAllowedTarget, isStaleStagingPath } from '../dist/config.js';
+import { assertAllowedTarget, isStaleStagingPath, parseMaxFindings } from '../dist/config.js';
+import { buildRemediationProposal } from '../dist/agents/remediationArchitect.js';
 import { createInitialLedger, isStepCompleted, markStepCompleted, loadLedger } from '../dist/ledger.js';
 import { allChecksPassed } from '../dist/agents/verifier.js';
 import { buildMarkdownReport, buildHtmlReport } from '../dist/agents/reporter.js';
@@ -31,7 +32,16 @@ test('isStaleStagingPath rejects .tirion-update\\stage paths', () => {
     isStaleStagingPath('C:\\Users\\Ziven\\AppData\\Local\\Programs\\tirion\\.tirion-update\\stage\\abc\\cli\\bin\\tirion.exe'),
     true
   );
-  assert.equal(isStaleStagingPath('C:\\Users\\Ziven\\AppData\\Local\\Programs\\tirion\\tirion.exe'), false);
+  assert.equal(
+    isStaleStagingPath('C:\\Users\\Ziven\\AppData\\Local\\Programs\\tirion\\tirion.exe'),
+    false
+  );
+});
+
+test('parseMaxFindings parses --max-findings flag', () => {
+  assert.equal(parseMaxFindings(['node', 'index.js', '--max-findings', '1']), 1);
+  assert.equal(parseMaxFindings(['node', 'index.js', '--max-findings=2']), 2);
+  assert.equal(parseMaxFindings(['node', 'index.js']), undefined);
 });
 
 test('verifier requires all three checks to pass', () => {
@@ -99,4 +109,30 @@ test('reporter produces evidence-based output without misleading defaults', () =
   assert.match(md, /\| Source diff \| Present \|/);
   assert.match(html, /Executive Summary/);
   assert.match(html, /SEEDED TEST/);
+});
+
+test('remediation architect generates structured proposal and handles missing source', () => {
+  const proposal = buildRemediationProposal(
+    {
+      id: 'SEED-002',
+      title: 'SQL injection via string concatenation',
+      category: 'sql-injection',
+      severity: 'HIGH',
+      source: 'seeded-test',
+      component: 'missing_file.ts',
+      description: 'Concatenated SQL',
+      status: 'OPEN',
+      retries: 0,
+    },
+    process.cwd()
+  );
+
+  assert.equal(proposal.finding_id, 'SEED-002');
+  assert.equal(proposal.status, 'REMEDIATION_PROPOSED');
+  assert.equal(proposal.patch_basis, 'illustrative');
+  assert.equal(proposal.confidence, 'LOW');
+  assert.match(proposal.source_evidence, /Insufficient source context/);
+  assert.match(proposal.complexity_analysis.time_after, /O\(1\)/);
+  assert.ok(proposal.regression_tests.length > 0);
+  assert.ok(proposal.rollback_plan.length > 0);
 });
