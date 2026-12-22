@@ -5,6 +5,7 @@ import { loadConfig } from './config.js';
 import { createInitialLedger, loadLedger, saveLedger } from './ledger.js';
 import { logStep, setRunLogFile } from './logger.js';
 import { runReconAgent } from './agents/recon.js';
+import { runInOmegaRuntime } from './omegaRuntime.js';
 import { runAttackerAgent } from './agents/attacker.js';
 import { runTriageAgent } from './agents/triage.js';
 import { runRemediationArchitectAgent } from './agents/remediationArchitect.js';
@@ -60,12 +61,12 @@ async function runCycle(startedAtMs: number): Promise<void> {
 
   await manageDockerSandbox('up');
   try {
-    state = await runReconAgent(state, config);
-    state = await runAttackerAgent(state, config);
-    state = await runTriageAgent(state, config.maxFindings);
-    state = await runRemediationArchitectAgent(state, config);
-    state = await runFixerAgent(state, config);
-    state = await runVerifierAgent(state, config);
+    state = await runInOmegaRuntime('recon', () => runReconAgent(state, config));
+    state = await runInOmegaRuntime('attacker', () => runAttackerAgent(state, config));
+    state = await runInOmegaRuntime('triage', () => runTriageAgent(state, config.maxFindings));
+    state = await runInOmegaRuntime('remediation-architect', () => runRemediationArchitectAgent(state, config));
+    state = await runInOmegaRuntime('fixer', () => runFixerAgent(state, config));
+    state = await runInOmegaRuntime('verifier', () => runVerifierAgent(state, config));
 
     if (config.features.logAnalyst) {
       state = await runLogAnalystAgent(state);
