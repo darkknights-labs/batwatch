@@ -90,8 +90,30 @@ export function saveLedger(state: LedgerState, ledgerPath = DEFAULT_LEDGER_PATH)
     updatedAt: new Date().toISOString(),
   };
   const tmpPath = `${ledgerPath}.tmp`;
-  fs.writeFileSync(tmpPath, JSON.stringify(next, null, 2), 'utf8');
-  fs.renameSync(tmpPath, ledgerPath);
+  const payload = JSON.stringify(next, null, 2);
+  fs.writeFileSync(tmpPath, payload, 'utf8');
+  let renamed = false;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    try {
+      fs.renameSync(tmpPath, ledgerPath);
+      renamed = true;
+      break;
+    } catch (err) {
+      const code = (err as NodeJS.ErrnoException).code;
+      if (code !== 'EPERM' && code !== 'EBUSY' && code !== 'EACCES') {
+        throw err;
+      }
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 25 * (attempt + 1));
+    }
+  }
+  if (!renamed) {
+    fs.writeFileSync(ledgerPath, payload, 'utf8');
+    try {
+      fs.unlinkSync(tmpPath);
+    } catch {
+      // Ignore cleanup errors on locked temp file
+    }
+  }
   return next;
 }
 

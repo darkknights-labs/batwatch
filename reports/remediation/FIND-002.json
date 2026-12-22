@@ -1,0 +1,38 @@
+{
+  "finding_id": "FIND-002",
+  "vulnerability_type": "xss",
+  "severity": "HIGH",
+  "confidence": "LOW",
+  "patch_basis": "illustrative",
+  "affected_files": [
+    "src/routes/search.ts"
+  ],
+  "line_range": "unknown",
+  "source_evidence": "Insufficient source context: file not found or inaccessible in TARGET_REPO_PATH.",
+  "root_cause": "Search query parameter is echoed without output encoding.",
+  "recommended_fix": "Apply a minimal, localized fix in src/routes/search.ts addressing: Unvalidated search query reflection in /rest/products/search.",
+  "proposed_patch": "// Illustrative guidance — inspect src/routes/search.ts before editing.\n// Address: Unvalidated search query reflection in /rest/products/search",
+  "patch_explanation": "Requires inspecting the surrounding code and project conventions before finalizing a patch.",
+  "complexity_analysis": {
+    "time_before": "O(1) / depends on surrounding implementation",
+    "time_after": "Preserved (verify after patch)",
+    "space_before": "O(1) / depends on surrounding implementation",
+    "space_after": "Preserved (verify after patch)",
+    "reasoning": "Complexity should be confirmed against the concrete diff once inspected by the coding agent."
+  },
+  "performance_impact": "Expected minimal; validate with target tests.",
+  "compatibility_risks": "Verify public function signatures and existing callers remain unchanged.",
+  "regression_tests": [
+    "Reproduce and verify FIND-002 is blocked after the fix.",
+    "Run existing target test suite to confirm no regressions."
+  ],
+  "exploit_replay_instructions": "bash exploits/FIND-002.sh",
+  "rollback_plan": "Revert the patch on fix/find-002 (git checkout -- src/routes/search.ts).",
+  "acceptance_criteria": [
+    "Proposed patch reviewed against current source code.",
+    "Relevant unit/regression tests pass.",
+    "Exploit replay no longer reproduces the vulnerability."
+  ],
+  "ai_agent_instructions": "Inspect src/routes/search.ts first. Apply a minimal localized fix for FIND-002 (Unvalidated search query reflection in /rest/products/search). Verify with tests and never auto-merge to main.",
+  "status": "REMEDIATION_PROPOSED"
+}
