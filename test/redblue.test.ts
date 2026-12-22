@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { assertAllowedTarget } from '../dist/config.js';
+import { assertAllowedTarget, isStaleStagingPath } from '../dist/config.js';
 import { createInitialLedger, isStepCompleted, markStepCompleted, loadLedger } from '../dist/ledger.js';
 import { allChecksPassed } from '../dist/agents/verifier.js';
+import { buildMarkdownReport, buildHtmlReport } from '../dist/agents/reporter.js';
 
 test('allowlist permits http://localhost:3000 and blocks other hosts', () => {
   assert.equal(assertAllowedTarget('http://localhost:3000/api/Users'), 'http://localhost:3000/api/Users');
@@ -25,8 +26,77 @@ test('ledger persists completed steps across reloads', () => {
   assert.equal(isStepCompleted(reloaded, 'FIND-001', 'TRIAGE'), true);
 });
 
+test('isStaleStagingPath rejects .tirion-update\\stage paths', () => {
+  assert.equal(
+    isStaleStagingPath('C:\\Users\\Ziven\\AppData\\Local\\Programs\\tirion\\.tirion-update\\stage\\abc\\cli\\bin\\tirion.exe'),
+    true
+  );
+  assert.equal(isStaleStagingPath('C:\\Users\\Ziven\\AppData\\Local\\Programs\\tirion\\tirion.exe'), false);
+});
+
 test('verifier requires all three checks to pass', () => {
-  assert.equal(allChecksPassed({ unitTestsPassed: true, sonarGatePassed: true, exploitBlocked: true }), true);
-  assert.equal(allChecksPassed({ unitTestsPassed: true, sonarGatePassed: false, exploitBlocked: true }), false);
-  assert.equal(allChecksPassed({ unitTestsPassed: true, sonarGatePassed: true, exploitBlocked: false }), false);
+  assert.equal(allChecksPassed({ unitTestsPassed: true, sonarGatePassed: true, sonarGateStatus: 'PASSED', exploitBlocked: true }), true);
+  assert.equal(allChecksPassed({ unitTestsPassed: true, sonarGatePassed: false, sonarGateStatus: 'SKIPPED (NOT CONFIGURED)', exploitBlocked: true }), false);
+  assert.equal(allChecksPassed({ unitTestsPassed: false, sonarGatePassed: true, sonarGateStatus: 'PASSED', exploitBlocked: true }), false);
+  assert.equal(allChecksPassed({ unitTestsPassed: true, sonarGatePassed: true, sonarGateStatus: 'PASSED', exploitBlocked: false }), false);
+});
+
+test('reporter produces evidence-based output without misleading defaults', () => {
+  const state = createInitialLedger();
+  state.runId = 'run-1797914804136';
+  state.findings = [
+    {
+      id: 'SEED-001',
+      title: 'Hardcoded fallback secret',
+      category: 'hardcoded-secret',
+      severity: 'HIGH',
+      source: 'seeded-test',
+      component: 'seeded_vuln_config.ts',
+      description: 'Require env var',
+      status: 'NEEDS_HUMAN',
+      retries: 0,
+      triageDecision: 'APPROVED',
+      tirionStatus: 'ALREADY_FIXED',
+      sourceDiffStatus: 'NO_CHANGES',
+      verification: {
+        unitTestsPassed: false,
+        sonarGatePassed: false,
+        sonarGateStatus: 'UNAVAILABLE (NONE)',
+        exploitBlocked: true,
+      },
+    },
+    {
+      id: 'SEED-002',
+      title: 'SQL injection',
+      category: 'sql-injection',
+      severity: 'HIGH',
+      source: 'seeded-test',
+      component: 'seeded_vuln_query.ts',
+      description: 'Use parameterized query',
+      status: 'NEEDS_HUMAN',
+      retries: 0,
+      triageDecision: 'APPROVED',
+      tirionStatus: 'APPLIED',
+      sourceDiffStatus: 'PRESENT',
+      verification: {
+        unitTestsPassed: false,
+        sonarGatePassed: false,
+        sonarGateStatus: 'UNAVAILABLE (NONE)',
+        exploitBlocked: true,
+      },
+    },
+  ];
+  const md = buildMarkdownReport(state);
+  const html = buildHtmlReport(state);
+
+  assert.match(md, /Tokens Used: Not tracked/);
+  assert.doesNotMatch(md, /SonarQube Quality Gate: UNKNOWN/);
+  assert.doesNotMatch(md, /No unexpected failures recorded/);
+  assert.match(md, /Fully verified fixes \(FIXED_VERIFIED\): 0/);
+  assert.match(md, /\| Tirion execution \| Already fixed \|/);
+  assert.match(md, /\| Source diff \| No changes \|/);
+  assert.match(md, /\| Tirion execution \| Applied \|/);
+  assert.match(md, /\| Source diff \| Present \|/);
+  assert.match(html, /Executive Summary/);
+  assert.match(html, /SEEDED TEST/);
 });

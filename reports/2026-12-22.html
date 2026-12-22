@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RedBlue Night Shift — Morning Report (run-1797927648091)</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --surface: #11161d;
+      --border: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --fail: #f87171;
+      --accent: #93c5fd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem 1.25rem 4rem;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    .container { max-width: 1080px; margin: 0 auto; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    h1 { margin: 0 0 0.35rem; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; }
+    h2 { margin: 0 0 0.75rem; font-size: 1.05rem; font-weight: 600; color: var(--text); }
+    .submeta { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.85rem; color: var(--muted); }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+    }
+    .card-label { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.25rem; }
+    .card-value { font-size: 1.15rem; font-weight: 600; }
+    .finding-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+    .finding-title { font-size: 1.02rem; font-weight: 600; margin-bottom: 0.35rem; }
+    .finding-meta { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.82rem; color: var(--muted); align-items: center; }
+    .finding-desc { font-size: 0.9rem; color: var(--muted); margin: 0.75rem 0 1rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 500; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.83em; }
+    .pill, .badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+    .pill-ok { color: var(--ok); border-color: rgba(52, 211, 153, 0.3); }
+    .pill-warn, .badge-warn { color: var(--warn); border-color: rgba(251, 191, 36, 0.3); }
+    .pill-fail { color: var(--fail); border-color: rgba(248, 113, 113, 0.3); }
+    .pill-muted, .badge-muted { color: var(--muted); }
+    .links-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.9rem; font-size: 0.83rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .meta-chip { color: var(--muted); }
+    .muted { color: var(--muted); }
+    ul { margin: 0.25rem 0 0; padding-left: 1.2rem; font-size: 0.88rem; }
+    li { margin-bottom: 0.35rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>RedBlue Night Shift — Morning Report</h1>
+      <div class="submeta">
+        <span>Run ID: <code>run-1797927648091</code></span>
+        <span>Generated: <code>2026-12-22T08:20:52.946Z</code></span>
+        <span>Tokens Used: <strong>Not tracked</strong></span>
+        <span>SonarQube: <strong>Unavailable (UNAVAILABLE (NONE — no analysis data on SonarQube server))</strong></span>
+        <span>Crashes &amp; Resumes: <strong>0</strong></span>
+      </div>
+    </header>
+
+    <section class="panel">
+      <h2>Executive Summary</h2>
+      <p class="finding-desc" style="margin:0">
+        Discovered <strong>2</strong> finding(s) (2 seeded-test, 0 independent).
+        Completed <strong>2</strong> fix attempt(s);
+        <strong>0</strong> reached <code>FIXED_VERIFIED</code>,
+        <strong>2</strong> require human review, and
+        <strong>0</strong> were refused for safety reasons.
+      </p>
+    </section>
+
+    <div class="grid">
+      <div class="card"><div class="card-label">Total Discovered</div><div class="card-value">2</div></div>
+<div class="card"><div class="card-label">Seeded / Independent</div><div class="card-value">2 / 0</div></div>
+<div class="card"><div class="card-label">Approved for Fix</div><div class="card-value">2</div></div>
+<div class="card"><div class="card-label">Fix Attempts</div><div class="card-value">2</div></div>
+<div class="card"><div class="card-label">With Source Diff</div><div class="card-value">0</div></div>
+<div class="card"><div class="card-label">No Changes Needed</div><div class="card-value">2</div></div>
+<div class="card"><div class="card-label">Exploits Blocked</div><div class="card-value">0</div></div>
+<div class="card"><div class="card-label">Fully Verified (FIXED_VERIFIED)</div><div class="card-value">0</div></div>
+<div class="card"><div class="card-label">Needs Human Review</div><div class="card-value">2</div></div>
+<div class="card"><div class="card-label">Refused (Safety)</div><div class="card-value">0</div></div>
+    </div>
+
+    
+      <section class="panel finding-card">
+        <div class="finding-header">
+          <div>
+            <div class="finding-title">SEED-001: Hardcoded fallback secret in seeded_vuln_config.ts</div>
+            <div class="finding-meta">
+              <span class="badge badge-warn">SEEDED TEST</span>
+              <span>Component: <code>seeded_vuln_config.ts</code></span>
+              <span>Category: <code>hardcoded-secret</code></span>
+              <span>Severity: <code>HIGH</code></span>
+            </div>
+          </div>
+          <span class="pill pill-fail">NEEDS_HUMAN</span>
+        </div>
+        <p class="finding-desc">Remove hardcoded fallback secret and require process.env.SEEDED_API_SECRET.</p>
+        <table>
+          <thead><tr><th>Verification Gate</th><th>Status</th></tr></thead>
+          <tbody><tr><td>Tirion execution</td><td><span class="pill pill-fail">Failed</span></td></tr>
+<tr><td>Source diff</td><td><span class="pill pill-warn">No changes</span></td></tr>
+<tr><td>Unit tests</td><td><span class="pill pill-fail">Failed</span></td></tr>
+<tr><td>SonarQube</td><td><span class="pill pill-warn">Unavailable — UNAVAILABLE (NONE — no analysis data on SonarQube server)</span></td></tr>
+<tr><td>Exploit replay</td><td><span class="pill pill-fail">Still exploitable</span></td></tr>
+<tr><td>Final result</td><td><span class="pill pill-fail">NEEDS_HUMAN</span></td></tr></tbody>
+        </table>
+        <div class="links-row"><a href="../runs/run-1797927648091.log">Run Log</a><a href="../exploits/SEED-001.sh">Exploit Script (exploits/SEED-001.sh)</a><span class="meta-chip">Branch: <code>fix/seed-001</code></span></div>
+      </section>
+
+      <section class="panel finding-card">
+        <div class="finding-header">
+          <div>
+            <div class="finding-title">SEED-002: SQL injection via string concatenation in seeded_vuln_query.ts</div>
+            <div class="finding-meta">
+              <span class="badge badge-warn">SEEDED TEST</span>
+              <span>Component: <code>seeded_vuln_query.ts</code></span>
+              <span>Category: <code>sql-injection</code></span>
+              <span>Severity: <code>HIGH</code></span>
+            </div>
+          </div>
+          <span class="pill pill-fail">NEEDS_HUMAN</span>
+        </div>
+        <p class="finding-desc">Use parameterized query placeholder instead of string concatenation.</p>
+        <table>
+          <thead><tr><th>Verification Gate</th><th>Status</th></tr></thead>
+          <tbody><tr><td>Tirion execution</td><td><span class="pill pill-fail">Failed</span></td></tr>
+<tr><td>Source diff</td><td><span class="pill pill-warn">No changes</span></td></tr>
+<tr><td>Unit tests</td><td><span class="pill pill-fail">Failed</span></td></tr>
+<tr><td>SonarQube</td><td><span class="pill pill-warn">Unavailable — UNAVAILABLE (NONE — no analysis data on SonarQube server)</span></td></tr>
+<tr><td>Exploit replay</td><td><span class="pill pill-fail">Still exploitable</span></td></tr>
+<tr><td>Final result</td><td><span class="pill pill-fail">NEEDS_HUMAN</span></td></tr></tbody>
+        </table>
+        <div class="links-row"><a href="../runs/run-1797927648091.log">Run Log</a><a href="../exploits/SEED-002.sh">Exploit Script (exploits/SEED-002.sh)</a><span class="meta-chip">Branch: <code>fix/seed-002</code></span></div>
+      </section>
+
+    <section class="panel">
+      <h2>Error Details &amp; Actionable Next Steps</h2>
+      <ul><li>SEED-001: Tirion failed (exit=ENOENT duration=23ms)</li><li>SEED-002: Tirion failed (exit=ENOENT duration=4ms)</li><li>SEED-001: Tirion execution failed (exit=ENOENT duration=23ms spawn C:\Users\Ziven\AppData\Local\Programs\tirion\tirion.exe ENOENT).</li><li>SEED-001: Unit tests failed (SKIPPED (NOT CONFIGURED)).</li><li>SEED-001: SonarQube gate unavailable (UNAVAILABLE (NONE — no analysis data on SonarQube server)).</li><li>SEED-001: Exploit replay still exploitable.</li><li>SEED-002: Tirion execution failed (exit=ENOENT duration=4ms spawn C:\Users\Ziven\AppData\Local\Programs\tirion\tirion.exe ENOENT).</li><li>SEED-002: Unit tests failed (SKIPPED (NOT CONFIGURED)).</li><li>SEED-002: SonarQube gate unavailable (UNAVAILABLE (NONE — no analysis data on SonarQube server)).</li><li>SEED-002: Exploit replay still exploitable.</li></ul>
+    </section>
+
+    <section class="panel">
+      <h2>Execution Timeline</h2>
+      <table>
+        <thead><tr><th>Timestamp</th><th>Step</th><th>Result</th></tr></thead>
+        <tbody><tr><td><code>2026-12-22T08:20:49.635Z</code></td><td><code>GLOBAL::RECON</code></td><td>reachable=true</td></tr>
+<tr><td><code>2026-12-22T08:20:49.658Z</code></td><td><code>GLOBAL::ATTACK</code></td><td>2 findings</td></tr>
+<tr><td><code>2026-12-22T08:20:49.672Z</code></td><td><code>SEED-001::TRIAGE</code></td><td>APPROVED</td></tr>
+<tr><td><code>2026-12-22T08:20:49.707Z</code></td><td><code>SEED-002::TRIAGE</code></td><td>APPROVED</td></tr>
+<tr><td><code>2026-12-22T08:20:49.797Z</code></td><td><code>SEED-001::FIX</code></td><td>fix/seed-001</td></tr>
+<tr><td><code>2026-12-22T08:20:49.827Z</code></td><td><code>SEED-002::FIX</code></td><td>fix/seed-002</td></tr>
+<tr><td><code>2026-12-22T08:20:51.906Z</code></td><td><code>SEED-001::VERIFY</code></td><td>NEEDS_HUMAN</td></tr>
+<tr><td><code>2026-12-22T08:20:52.716Z</code></td><td><code>SEED-002::VERIFY</code></td><td>NEEDS_HUMAN</td></tr></tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>

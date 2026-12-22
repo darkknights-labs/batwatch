@@ -1,25 +1,430 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>RedBlue Night Shift Report</title>
-<style>body{font-family:system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;background:#0f172a;color:#e2e8f0}pre{white-space:pre-wrap;background:#1e293b;padding:1.5rem;border-radius:8px}</style>
-</head><body><h1>RedBlue Night Shift — Morning Report</h1>
-<pre># RedBlue Night Shift — Morning Report
-Generated: 2026-12-21T19:35:42.561Z
-Run ID: run-1797881625857
-SonarQube Quality Gate: UNKNOWN
-Crashes &amp; Resumes Detected: 0
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RedBlue Night Shift — Morning Report (run-1797889979804)</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --surface: #11161d;
+      --border: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --fail: #f87171;
+      --accent: #93c5fd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem 1.25rem 4rem;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    .container { max-width: 1080px; margin: 0 auto; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    h1 { margin: 0 0 0.35rem; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; }
+    h2 { margin: 0 0 0.75rem; font-size: 1.05rem; font-weight: 600; color: var(--text); }
+    .submeta { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.85rem; color: var(--muted); }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+    }
+    .card-label { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.25rem; }
+    .card-value { font-size: 1.15rem; font-weight: 600; }
+    .finding-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+    .finding-title { font-size: 1.02rem; font-weight: 600; margin-bottom: 0.35rem; }
+    .finding-meta { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.82rem; color: var(--muted); align-items: center; }
+    .finding-desc { font-size: 0.9rem; color: var(--muted); margin: 0.75rem 0 1rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 500; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.83em; }
+    .pill, .badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+    .pill-ok { color: var(--ok); border-color: rgba(52, 211, 153, 0.3); }
+    .pill-warn, .badge-warn { color: var(--warn); border-color: rgba(251, 191, 36, 0.3); }
+    .pill-fail { color: var(--fail); border-color: rgba(248, 113, 113, 0.3); }
+    .pill-muted, .badge-muted { color: var(--muted); }
+    .links-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.9rem; font-size: 0.83rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .meta-chip { color: var(--muted); }
+    .muted { color: var(--muted); }
+    ul { margin: 0.25rem 0 0; padding-left: 1.2rem; font-size: 0.88rem; }
+    li { margin-bottom: 0.35rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>RedBlue Night Shift — Morning Report</h1>
+      <div class="submeta">
+        <span>Run ID: <code>run-1797889979804</code></span>
+        <span>Generated: <code>2026-12-21T23:01:43.781Z</code></span>
+        <span>Tokens Used: <strong>Not tracked</strong></span>
+        <span>SonarQube: <strong>Unavailable (UNAVAILABLE (NONE — no analysis data on SonarQube server))</strong></span>
+        <span>Crashes &amp; Resumes: <strong>0</strong></span>
+      </div>
+    </header>
 
-## Summary
-- Findings fixed (exploits now FAIL_BLOCKED): 0
-- Refused (high-risk, human review): 0
-- Needs you (failed verification): 2
+    <section class="panel">
+      <h2>Executive Summary</h2>
+      <p class="finding-desc" style="margin:0">
+        Discovered <strong>10</strong> finding(s) (0 seeded-test, 10 independent).
+        Completed <strong>10</strong> fix attempt(s);
+        <strong>0</strong> reached <code>FIXED_VERIFIED</code>,
+        <strong>10</strong> require human review, and
+        <strong>0</strong> were refused for safety reasons.
+      </p>
+    </section>
 
-## Needs You (PRs &amp; Manual Review)
-- [NEEDS HUMAN] [red-team] SEED-001: Hardcoded fallback secret in seeded_vuln_config.ts
-- [NEEDS HUMAN] [red-team] SEED-002: SQL injection via string concatenation in seeded_vuln_query.ts
+    <div class="grid">
+      <div class="card"><div class="card-label">Total Discovered</div><div class="card-value">10</div></div>
+<div class="card"><div class="card-label">Seeded / Independent</div><div class="card-value">0 / 10</div></div>
+<div class="card"><div class="card-label">Approved for Fix</div><div class="card-value">10</div></div>
+<div class="card"><div class="card-label">Fix Attempts</div><div class="card-value">10</div></div>
+<div class="card"><div class="card-label">With Source Diff</div><div class="card-value">7</div></div>
+<div class="card"><div class="card-label">No Changes Needed</div><div class="card-value">3</div></div>
+<div class="card"><div class="card-label">Exploits Blocked</div><div class="card-value">7</div></div>
+<div class="card"><div class="card-label">Fully Verified (FIXED_VERIFIED)</div><div class="card-value">0</div></div>
+<div class="card"><div class="card-label">Needs Human Review</div><div class="card-value">10</div></div>
+<div class="card"><div class="card-label">Refused (Safety)</div><div class="card-value">0</div></div>
+    </div>
 
-## Refused Items
+    
+      <section class="panel finding-card">
+        <div class="finding-header">
+          <div>
+            <div class="finding-title">SONAR-1: Ensure that the asyncio.CancelledError exception is re-raised after your cleanup code.</div>
+            <div class="finding-meta">
+              <span class="badge badge-muted">red-team</span>
+              <span>Component: <code>backend/app/main.py</code></span>
+              <span>Category: <code>bug</code></span>
+              <span>Severity: <code>HIGH</code></span>
+            </div>
+          </div>
+          <span class="pill pill-fail">NEEDS_HUMAN</span>
+        </div>
+        <p class="finding-desc">Ensure that the asyncio.CancelledError exception is re-raised after your cleanup code. (SonarQube key: AaKTDmx09kD6lmq-aquz)</p>
+        <table>
+          <thead><tr><th>Verification Gate</th><th>Status</th></tr></thead>
+          <tbody><tr><td>Tirion execution</td><td><span class="pill pill-ok">Applied</span></td></tr>
+<tr><td>Source diff</td><td><span class="pill pill-ok">Present</span></td></tr>
+<tr><td>Unit tests</td><td><span class="pill pill-fail">Failed</span></td></tr>
+<tr><td>SonarQube</td><td><span class="pill pill-warn">Unavailable — UNAVAILABLE (NONE — no analysis data on SonarQube server)</span></td></tr>
+<tr><td>Exploit replay</td><td><span class="pill pill-ok">Blocked</span></td></tr>
+<tr><td>Final result</td><td><span class="pill pill-fail">NEEDS_HUMAN</span></td></tr></tbody>
+        </table>
+        <div class="links-row"><a href="../runs/run-1797889979804.log">Run Log</a><a href="../exploits/SONAR-1.sh">Exploit Script (exploits/SONAR-1.sh)</a><span class="meta-chip">Branch: <code>fix/sonar-1</code></span></div>
+      </section>
 
-## Honest Notes &amp; What Went Wrong
-- SEED-001: Tirion failed (exit=1 duration=67823ms)
-- SEED-002: Tirion failed (exit=1 duration=33149ms)
-</pre></body></html>
+      <section class="panel finding-card">
+        <div class="finding-header">
+          <div>
+            <div class="finding-title">SONAR-2: Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.</div>
+            <div class="finding-meta">
+              <span class="badge badge-muted">red-team</span>
+              <span>Component: <code>frontend/src/components/DebateArena.tsx</code></span>
+              <span>Category: <code>code_smell</code></span>
+              <span>Severity: <code>HIGH</code></span>
+            </div>
+          </div>
+          <span class="pill pill-fail">NEEDS_HUMAN</span>
+        </div>
+        <p class="finding-desc">Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element. (SonarQube key: AaKTDmxc9kD6lmq-aqus)</p>
+        <table>
+          <thead><tr><th>Verification Gate</th><th>Status</th></tr></thead>
+          <tbody><tr><td>Tirion execution</td><td><span class="pill pill-ok">Applied</span></td></tr>
+<tr><td>Source diff</td><td><span class="pill pill-ok">Present</span></td></tr>
+<tr><td>Unit tests</td><td><span class="pill pill-fail">Failed</span></td></tr>
+<tr><td>SonarQube</td><td><span class="pill pill-warn">Unavailable — UNAVAILABLE (NONE — no analysis data on SonarQube server)</span></td></tr>
+<tr><td>Exploit replay</td><td><span class="pill pill-ok">Blocked</span></td></tr>
+<tr><td>Final result</td><td><span class="pill pill-fail">NEEDS_HUMAN</span></td></tr></tbody>
+        </table>
+        <div class="links-row"><a href="../runs/run-1797889979804.log">Run Log</a><a href="../exploits/SONAR-2.sh">Exploit Script (exploits/SONAR-2.sh)</a><span class="meta-chip">Branch: <code>fix/sonar-2</code></span></div>
+      </section>
+
+      <section class="panel finding-card">
+        <div class="finding-header">
+          <div>
+            <div class="finding-title">SONAR-3: Do not perform equality checks with floating point values.</div>
+            <div class="finding-meta">
+              <span class="badge badge-muted">red-team</span>
+              <span>Component: <code>backend/app/services/calibration.py</code></span>
+              <span>Category: <code>bug</code></span>
+              <span>Severity: <code>HIGH</code></span>
+            </div>
+          </div>
+          <span class="pill pill-fail">NEEDS_HUMAN</span>
+        </div>
+        <p class="finding-desc">Do not perform equality checks with floating point values. (SonarQube key: AaKTDmxl9kD6lmq-aquv)</p>
+        <table>
+          <thead><tr><th>Verification Gate</th><th>Status</th></tr></thead>
+          <tbody><tr><td>Tirion execution</td><td><span class="pill pill-ok">Applied</span></td></tr>
+<tr><td>Source diff</td><td><span class="pill pill-ok">Present</span></td></tr>
+<tr><td>Unit tests</td><td><span class="pill pill-fail">Failed</span></td></tr>
+<tr><td>SonarQube</td><td><span class="pill pill-warn">Unavailable — UNAVAILABLE (NONE — no analysis data on SonarQube server)</span></td></tr>
+<tr><td>Exploit replay</td><td><span class="pill pill-ok">Blocked</span></td></tr>
+<tr><td>Final result</td><td><span class="pill pill-fail">NEEDS_HUMAN</span></td></tr></tbody>
+        </table>
+        <div class="links-row"><a href="../runs/run-1797889979804.log">Run Log</a><a href="../exploits/SONAR-3.sh">Exploit Script (exploits/SONAR-3.sh)</a><span class="meta-chip">Branch: <code>fix/sonar-3</code></span></div>
+      </section>
+
+      <section class="panel finding-card">
+        <div class="finding-header">
+          <div>
+            <div class="finding-title">SONAR-4: Omitting &quot;--only-binary :all:&quot; can lead to the execution of setup scripts. Make sure it is safe here.</div>
+            <div class="finding-meta">
+              <span class="badge badge-muted">red-team</span>
+              <span>Component: <code>.github/workflows/ci.yml</code></span>
+              <span>Category: <code>vulnerability</code></span>
+              <span>Severity: <code>HIGH</code></span>
+            </div>
+          </div>
+          <span class="pill pill-fail">NEEDS_HUMAN</span>
+        </div>
+        <p class="finding-desc">Omitting &quot;--only-binary :all:&quot; can lead to the execution of setup scripts. Make sure it is safe here. (SonarQube key: AaKTDmv39kD6lmq-aqui)</p>
+        <table>
+          <thead><tr><th>Verification Gate</th><th>Status</th></tr></thead>
+          <tbody><tr><td>Tirion execution</td><td><span class="pill pill-ok">Applied</span></td></tr>
+<tr><td>Source diff</td><td><span class="pill pill-ok">Present</span></td></tr>
+<tr><td>Unit tests</td><td><span class="pill pill-fail">Failed</span></td></tr>
+<tr><td>SonarQube</td><td><span class="pill pill-warn">Unavailable — UNAVAILABLE (NONE — no analysis data on SonarQube server)</span></td></tr>
+<tr><td>Exploit replay</td><td><span class="pill pill-ok">Blocked</span></td></tr>
+<tr><td>Final result</td><td><span class="pill pill-fail">NEEDS_HUMAN</span></td></tr></tbody>
+        </table>
+        <div class="links-row"><a href="../runs/run-1797889979804.log">Run Log</a><a href="../exploits/SONAR-4.sh">Exploit Script (exploits/SONAR-4.sh)</a><span class="meta-chip">Branch: <code>fix/sonar-4</code></span></div>
+      </section>
+
+      <section class="panel finding-card">
+        <div class="finding-header">
+          <div>
+            <div class="finding-title">SONAR-5: Using dependencies without locking resolved versions is security-sensitive.</div>
+            <div class="finding-meta">
+              <span class="badge badge-muted">red-team</span>
+              <span>Component: <code>.github/workflows/ci.yml</code></span>
+              <span>Category: <code>vulnerability</code></span>
+              <span>Severity: <code>HIGH</code></span>
+            </div>
+          </div>
+          <span class="pill pill-fail">NEEDS_HUMAN</span>
+        </div>
+        <p class="finding-desc">Using dependencies without locking resolved versions is security-sensitive. (SonarQube key: AaKTDmv39kD6lmq-aquj)</p>
+        <table>
+          <thead><tr><th>Verification Gate</th><th>Status</th></tr></thead>
+          <tbody><tr><td>Tirion execution</td><td><span class="pill pill-fail">Failed</span></td></tr>
+<tr><td>Source diff</td><td><span class="pill pill-warn">No changes</span></td></tr>
+<tr><td>Unit tests</td><td><span class="pill pill-fail">Failed</span></td></tr>
+<tr><td>SonarQube</td><td><span class="pill pill-warn">Unavailable — UNAVAILABLE (NONE — no analysis data on SonarQube server)</span></td></tr>
+<tr><td>Exploit replay</td><td><span class="pill pill-fail">Still exploitable</span></td></tr>
+<tr><td>Final result</td><td><span class="pill pill-fail">NEEDS_HUMAN</span></td></tr></tbody>
+        </table>
+        <div class="links-row"><a href="../runs/run-1797889979804.log">Run Log</a><a href="../exploits/SONAR-5.sh">Exploit Script (exploits/SONAR-5.sh)</a><span class="meta-chip">Branch: <code>fix/sonar-5</code></span></div>
+      </section>
+
+      <section class="panel finding-card">
+        <div class="finding-header">
+          <div>
+            <div class="finding-title">SONAR-6: Omitting &quot;--only-binary :all:&quot; can lead to the execution of setup scripts. Make sure it is safe here.</div>
+            <div class="finding-meta">
+              <span class="badge badge-muted">red-team</span>
+              <span>Component: <code>.github/workflows/ci.yml</code></span>
+              <span>Category: <code>vulnerability</code></span>
+              <span>Severity: <code>HIGH</code></span>
+            </div>
+          </div>
+          <span class="pill pill-fail">NEEDS_HUMAN</span>
+        </div>
+        <p class="finding-desc">Omitting &quot;--only-binary :all:&quot; can lead to the execution of setup scripts. Make sure it is safe here. (SonarQube key: AaKTDmv39kD6lmq-aquk)</p>
+        <table>
+          <thead><tr><th>Verification Gate</th><th>Status</th></tr></thead>
+          <tbody><tr><td>Tirion execution</td><td><span class="pill pill-ok">Applied</span></td></tr>
+<tr><td>Source diff</td><td><span class="pill pill-ok">Present</span></td></tr>
+<tr><td>Unit tests</td><td><span class="pill pill-fail">Failed</span></td></tr>
+<tr><td>SonarQube</td><td><span class="pill pill-warn">Unavailable — UNAVAILABLE (NONE — no analysis data on SonarQube server)</span></td></tr>
+<tr><td>Exploit replay</td><td><span class="pill pill-ok">Blocked</span></td></tr>
+<tr><td>Final result</td><td><span class="pill pill-fail">NEEDS_HUMAN</span></td></tr></tbody>
+        </table>
+        <div class="links-row"><a href="../runs/run-1797889979804.log">Run Log</a><a href="../exploits/SONAR-6.sh">Exploit Script (exploits/SONAR-6.sh)</a><span class="meta-chip">Branch: <code>fix/sonar-6</code></span></div>
+      </section>
+
+      <section class="panel finding-card">
+        <div class="finding-header">
+          <div>
+            <div class="finding-title">SONAR-7: Using dependencies without locking resolved versions is security-sensitive.</div>
+            <div class="finding-meta">
+              <span class="badge badge-muted">red-team</span>
+              <span>Component: <code>.github/workflows/ci.yml</code></span>
+              <span>Category: <code>vulnerability</code></span>
+              <span>Severity: <code>HIGH</code></span>
+            </div>
+          </div>
+          <span class="pill pill-fail">NEEDS_HUMAN</span>
+        </div>
+        <p class="finding-desc">Using dependencies without locking resolved versions is security-sensitive. (SonarQube key: AaKTDmv39kD6lmq-aqul)</p>
+        <table>
+          <thead><tr><th>Verification Gate</th><th>Status</th></tr></thead>
+          <tbody><tr><td>Tirion execution</td><td><span class="pill pill-ok">Applied</span></td></tr>
+<tr><td>Source diff</td><td><span class="pill pill-ok">Present</span></td></tr>
+<tr><td>Unit tests</td><td><span class="pill pill-fail">Failed</span></td></tr>
+<tr><td>SonarQube</td><td><span class="pill pill-warn">Unavailable — UNAVAILABLE (NONE — no analysis data on SonarQube server)</span></td></tr>
+<tr><td>Exploit replay</td><td><span class="pill pill-ok">Blocked</span></td></tr>
+<tr><td>Final result</td><td><span class="pill pill-fail">NEEDS_HUMAN</span></td></tr></tbody>
+        </table>
+        <div class="links-row"><a href="../runs/run-1797889979804.log">Run Log</a><a href="../exploits/SONAR-7.sh">Exploit Script (exploits/SONAR-7.sh)</a><span class="meta-chip">Branch: <code>fix/sonar-7</code></span></div>
+      </section>
+
+      <section class="panel finding-card">
+        <div class="finding-header">
+          <div>
+            <div class="finding-title">SONAR-8: Omitting &quot;--ignore-scripts&quot; allows lifecycle scripts to run during package installation.</div>
+            <div class="finding-meta">
+              <span class="badge badge-muted">red-team</span>
+              <span>Component: <code>.github/workflows/ci.yml</code></span>
+              <span>Category: <code>vulnerability</code></span>
+              <span>Severity: <code>HIGH</code></span>
+            </div>
+          </div>
+          <span class="pill pill-fail">NEEDS_HUMAN</span>
+        </div>
+        <p class="finding-desc">Omitting &quot;--ignore-scripts&quot; allows lifecycle scripts to run during package installation. (SonarQube key: AaKTDmv39kD6lmq-aqum)</p>
+        <table>
+          <thead><tr><th>Verification Gate</th><th>Status</th></tr></thead>
+          <tbody><tr><td>Tirion execution</td><td><span class="pill pill-ok">Applied</span></td></tr>
+<tr><td>Source diff</td><td><span class="pill pill-ok">Present</span></td></tr>
+<tr><td>Unit tests</td><td><span class="pill pill-fail">Failed</span></td></tr>
+<tr><td>SonarQube</td><td><span class="pill pill-warn">Unavailable — UNAVAILABLE (NONE — no analysis data on SonarQube server)</span></td></tr>
+<tr><td>Exploit replay</td><td><span class="pill pill-ok">Blocked</span></td></tr>
+<tr><td>Final result</td><td><span class="pill pill-fail">NEEDS_HUMAN</span></td></tr></tbody>
+        </table>
+        <div class="links-row"><a href="../runs/run-1797889979804.log">Run Log</a><a href="../exploits/SONAR-8.sh">Exploit Script (exploits/SONAR-8.sh)</a><span class="meta-chip">Branch: <code>fix/sonar-8</code></span></div>
+      </section>
+
+      <section class="panel finding-card">
+        <div class="finding-header">
+          <div>
+            <div class="finding-title">SONAR-9: Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.</div>
+            <div class="finding-meta">
+              <span class="badge badge-muted">red-team</span>
+              <span>Component: <code>frontend/src/App.tsx</code></span>
+              <span>Category: <code>bug</code></span>
+              <span>Severity: <code>HIGH</code></span>
+            </div>
+          </div>
+          <span class="pill pill-fail">NEEDS_HUMAN</span>
+        </div>
+        <p class="finding-desc">Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator. (SonarQube key: AaKTDmxi9kD6lmq-aquu)</p>
+        <table>
+          <thead><tr><th>Verification Gate</th><th>Status</th></tr></thead>
+          <tbody><tr><td>Tirion execution</td><td><span class="pill pill-fail">Failed</span></td></tr>
+<tr><td>Source diff</td><td><span class="pill pill-warn">No changes</span></td></tr>
+<tr><td>Unit tests</td><td><span class="pill pill-fail">Failed</span></td></tr>
+<tr><td>SonarQube</td><td><span class="pill pill-warn">Unavailable — UNAVAILABLE (NONE — no analysis data on SonarQube server)</span></td></tr>
+<tr><td>Exploit replay</td><td><span class="pill pill-fail">Still exploitable</span></td></tr>
+<tr><td>Final result</td><td><span class="pill pill-fail">NEEDS_HUMAN</span></td></tr></tbody>
+        </table>
+        <div class="links-row"><a href="../runs/run-1797889979804.log">Run Log</a><a href="../exploits/SONAR-9.sh">Exploit Script (exploits/SONAR-9.sh)</a><span class="meta-chip">Branch: <code>fix/sonar-9</code></span></div>
+      </section>
+
+      <section class="panel finding-card">
+        <div class="finding-header">
+          <div>
+            <div class="finding-title">SONAR-10: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.</div>
+            <div class="finding-meta">
+              <span class="badge badge-muted">red-team</span>
+              <span>Component: <code>frontend/src/api.ts</code></span>
+              <span>Category: <code>code_smell</code></span>
+              <span>Severity: <code>HIGH</code></span>
+            </div>
+          </div>
+          <span class="pill pill-fail">NEEDS_HUMAN</span>
+        </div>
+        <p class="finding-desc">Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking. (SonarQube key: AaKTDmxV9kD6lmq-aqun)</p>
+        <table>
+          <thead><tr><th>Verification Gate</th><th>Status</th></tr></thead>
+          <tbody><tr><td>Tirion execution</td><td><span class="pill pill-fail">Failed</span></td></tr>
+<tr><td>Source diff</td><td><span class="pill pill-warn">No changes</span></td></tr>
+<tr><td>Unit tests</td><td><span class="pill pill-fail">Failed</span></td></tr>
+<tr><td>SonarQube</td><td><span class="pill pill-warn">Unavailable — UNAVAILABLE (NONE — no analysis data on SonarQube server)</span></td></tr>
+<tr><td>Exploit replay</td><td><span class="pill pill-fail">Still exploitable</span></td></tr>
+<tr><td>Final result</td><td><span class="pill pill-fail">NEEDS_HUMAN</span></td></tr></tbody>
+        </table>
+        <div class="links-row"><a href="../runs/run-1797889979804.log">Run Log</a><a href="../exploits/SONAR-10.sh">Exploit Script (exploits/SONAR-10.sh)</a><span class="meta-chip">Branch: <code>fix/sonar-10</code></span></div>
+      </section>
+
+    <section class="panel">
+      <h2>Error Details &amp; Actionable Next Steps</h2>
+      <ul><li>SONAR-5: Tirion failed (exit=unknown duration=600681ms)</li><li>SONAR-9: Tirion failed (exit=unknown duration=600551ms)</li><li>SONAR-10: Tirion failed (exit=unknown duration=600439ms)</li><li>SONAR-1: Unit tests failed (ArthaLens.ai: exit=EINVAL spawn EINVAL).</li><li>SONAR-1: SonarQube gate unavailable (UNAVAILABLE (NONE — no analysis data on SonarQube server)).</li><li>SONAR-2: Unit tests failed (ArthaLens.ai: exit=EINVAL spawn EINVAL).</li><li>SONAR-2: SonarQube gate unavailable (UNAVAILABLE (NONE — no analysis data on SonarQube server)).</li><li>SONAR-3: Unit tests failed (ArthaLens.ai: exit=EINVAL spawn EINVAL).</li><li>SONAR-3: SonarQube gate unavailable (UNAVAILABLE (NONE — no analysis data on SonarQube server)).</li><li>SONAR-4: Unit tests failed (ArthaLens.ai: exit=EINVAL spawn EINVAL).</li><li>SONAR-4: SonarQube gate unavailable (UNAVAILABLE (NONE — no analysis data on SonarQube server)).</li><li>SONAR-5: Tirion execution failed (exit=unknown duration=600681ms warning: Custom provider profile &quot;openai_compatible&quot; bypasses the URL allow-list; verify base_url=https://integrate.api.nvidia.com is trusted before credentials are sent to it. (provider_profiles.open).</li><li>SONAR-5: Unit tests failed (ArthaLens.ai: exit=EINVAL spawn EINVAL).</li><li>SONAR-5: SonarQube gate unavailable (UNAVAILABLE (NONE — no analysis data on SonarQube server)).</li><li>SONAR-5: Exploit replay still exploitable.</li><li>SONAR-6: Unit tests failed (ArthaLens.ai: exit=EINVAL spawn EINVAL).</li><li>SONAR-6: SonarQube gate unavailable (UNAVAILABLE (NONE — no analysis data on SonarQube server)).</li><li>SONAR-7: Unit tests failed (ArthaLens.ai: exit=EINVAL spawn EINVAL).</li><li>SONAR-7: SonarQube gate unavailable (UNAVAILABLE (NONE — no analysis data on SonarQube server)).</li><li>SONAR-8: Unit tests failed (ArthaLens.ai: exit=EINVAL spawn EINVAL).</li><li>SONAR-8: SonarQube gate unavailable (UNAVAILABLE (NONE — no analysis data on SonarQube server)).</li><li>SONAR-9: Tirion execution failed (exit=unknown duration=600551ms warning: Custom provider profile &quot;openai_compatible&quot; bypasses the URL allow-list; verify base_url=https://integrate.api.nvidia.com is trusted before credentials are sent to it. (provider_profiles.open).</li><li>SONAR-9: Unit tests failed (ArthaLens.ai: exit=EINVAL spawn EINVAL).</li><li>SONAR-9: SonarQube gate unavailable (UNAVAILABLE (NONE — no analysis data on SonarQube server)).</li><li>SONAR-9: Exploit replay still exploitable.</li><li>SONAR-10: Tirion execution failed (exit=unknown duration=600439ms warning: Custom provider profile &quot;openai_compatible&quot; bypasses the URL allow-list; verify base_url=https://integrate.api.nvidia.com is trusted before credentials are sent to it. (provider_profiles.open).</li><li>SONAR-10: Unit tests failed (ArthaLens.ai: exit=EINVAL spawn EINVAL).</li><li>SONAR-10: SonarQube gate unavailable (UNAVAILABLE (NONE — no analysis data on SonarQube server)).</li><li>SONAR-10: Exploit replay still exploitable.</li></ul>
+    </section>
+
+    <section class="panel">
+      <h2>Execution Timeline</h2>
+      <table>
+        <thead><tr><th>Timestamp</th><th>Step</th><th>Result</th></tr></thead>
+        <tbody><tr><td><code>2026-12-21T21:53:00.312Z</code></td><td><code>GLOBAL::RECON</code></td><td>reachable=true</td></tr>
+<tr><td><code>2026-12-21T21:53:01.320Z</code></td><td><code>GLOBAL::ATTACK</code></td><td>10 findings</td></tr>
+<tr><td><code>2026-12-21T21:53:01.350Z</code></td><td><code>SONAR-1::TRIAGE</code></td><td>APPROVED</td></tr>
+<tr><td><code>2026-12-21T21:53:01.357Z</code></td><td><code>SONAR-2::TRIAGE</code></td><td>APPROVED</td></tr>
+<tr><td><code>2026-12-21T21:53:01.364Z</code></td><td><code>SONAR-3::TRIAGE</code></td><td>APPROVED</td></tr>
+<tr><td><code>2026-12-21T21:53:01.375Z</code></td><td><code>SONAR-4::TRIAGE</code></td><td>APPROVED</td></tr>
+<tr><td><code>2026-12-21T21:53:01.387Z</code></td><td><code>SONAR-5::TRIAGE</code></td><td>APPROVED</td></tr>
+<tr><td><code>2026-12-21T21:53:01.406Z</code></td><td><code>SONAR-6::TRIAGE</code></td><td>APPROVED</td></tr>
+<tr><td><code>2026-12-21T21:53:01.412Z</code></td><td><code>SONAR-7::TRIAGE</code></td><td>APPROVED</td></tr>
+<tr><td><code>2026-12-21T21:53:01.423Z</code></td><td><code>SONAR-8::TRIAGE</code></td><td>APPROVED</td></tr>
+<tr><td><code>2026-12-21T21:53:01.434Z</code></td><td><code>SONAR-9::TRIAGE</code></td><td>APPROVED</td></tr>
+<tr><td><code>2026-12-21T21:53:01.439Z</code></td><td><code>SONAR-10::TRIAGE</code></td><td>APPROVED</td></tr>
+<tr><td><code>2026-12-21T21:57:44.461Z</code></td><td><code>SONAR-1::FIX</code></td><td>fix/sonar-1</td></tr>
+<tr><td><code>2026-12-21T22:06:17.753Z</code></td><td><code>SONAR-2::FIX</code></td><td>fix/sonar-2</td></tr>
+<tr><td><code>2026-12-21T22:13:08.535Z</code></td><td><code>SONAR-3::FIX</code></td><td>fix/sonar-3</td></tr>
+<tr><td><code>2026-12-21T22:17:05.753Z</code></td><td><code>SONAR-4::FIX</code></td><td>fix/sonar-4</td></tr>
+<tr><td><code>2026-12-21T22:27:06.506Z</code></td><td><code>SONAR-5::FIX</code></td><td>fix/sonar-5</td></tr>
+<tr><td><code>2026-12-21T22:36:16.388Z</code></td><td><code>SONAR-6::FIX</code></td><td>fix/sonar-6</td></tr>
+<tr><td><code>2026-12-21T22:38:35.053Z</code></td><td><code>SONAR-7::FIX</code></td><td>fix/sonar-7</td></tr>
+<tr><td><code>2026-12-21T22:41:28.435Z</code></td><td><code>SONAR-8::FIX</code></td><td>fix/sonar-8</td></tr>
+<tr><td><code>2026-12-21T22:51:29.027Z</code></td><td><code>SONAR-9::FIX</code></td><td>fix/sonar-9</td></tr>
+<tr><td><code>2026-12-21T23:01:29.512Z</code></td><td><code>SONAR-10::FIX</code></td><td>fix/sonar-10</td></tr>
+<tr><td><code>2026-12-21T23:01:32.330Z</code></td><td><code>SONAR-1::VERIFY</code></td><td>NEEDS_HUMAN</td></tr>
+<tr><td><code>2026-12-21T23:01:33.617Z</code></td><td><code>SONAR-2::VERIFY</code></td><td>NEEDS_HUMAN</td></tr>
+<tr><td><code>2026-12-21T23:01:34.808Z</code></td><td><code>SONAR-3::VERIFY</code></td><td>NEEDS_HUMAN</td></tr>
+<tr><td><code>2026-12-21T23:01:36.402Z</code></td><td><code>SONAR-4::VERIFY</code></td><td>NEEDS_HUMAN</td></tr>
+<tr><td><code>2026-12-21T23:01:36.994Z</code></td><td><code>SONAR-5::VERIFY</code></td><td>NEEDS_HUMAN</td></tr>
+<tr><td><code>2026-12-21T23:01:39.085Z</code></td><td><code>SONAR-6::VERIFY</code></td><td>NEEDS_HUMAN</td></tr>
+<tr><td><code>2026-12-21T23:01:41.006Z</code></td><td><code>SONAR-7::VERIFY</code></td><td>NEEDS_HUMAN</td></tr>
+<tr><td><code>2026-12-21T23:01:42.612Z</code></td><td><code>SONAR-8::VERIFY</code></td><td>NEEDS_HUMAN</td></tr>
+<tr><td><code>2026-12-21T23:01:43.229Z</code></td><td><code>SONAR-9::VERIFY</code></td><td>NEEDS_HUMAN</td></tr>
+<tr><td><code>2026-12-21T23:01:43.662Z</code></td><td><code>SONAR-10::VERIFY</code></td><td>NEEDS_HUMAN</td></tr></tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,24 +1,44 @@
 {
-  "runId": "run-1797882268992",
-  "startedAt": "2026-12-21T19:44:28.994Z",
-  "updatedAt": "2026-12-21T19:44:29.677Z",
+  "runId": "run-1797927648091",
+  "startedAt": "2026-12-22T08:20:48.092Z",
+  "updatedAt": "2026-12-22T08:20:54.015Z",
   "tokensUsed": 0,
   "completedSteps": {
     "GLOBAL::RECON": {
-      "completedAt": "2026-12-21T19:44:29.566Z",
-      "result": "reachable=false"
+      "completedAt": "2026-12-22T08:20:49.635Z",
+      "result": "reachable=true"
     },
     "GLOBAL::ATTACK": {
-      "completedAt": "2026-12-21T19:44:29.607Z",
+      "completedAt": "2026-12-22T08:20:49.658Z",
       "result": "2 findings"
     },
     "SEED-001::TRIAGE": {
-      "completedAt": "2026-12-21T19:44:29.639Z",
+      "completedAt": "2026-12-22T08:20:49.672Z",
       "result": "APPROVED"
     },
     "SEED-002::TRIAGE": {
-      "completedAt": "2026-12-21T19:44:29.676Z",
+      "completedAt": "2026-12-22T08:20:49.707Z",
       "result": "APPROVED"
+    },
+    "SEED-001::FIX": {
+      "completedAt": "2026-12-22T08:20:49.797Z",
+      "result": "fix/seed-001"
+    },
+    "SEED-002::FIX": {
+      "completedAt": "2026-12-22T08:20:49.827Z",
+      "result": "fix/seed-002"
+    },
+    "SEED-001::VERIFY": {
+      "completedAt": "2026-12-22T08:20:51.906Z",
+      "result": "NEEDS_HUMAN"
+    },
+    "SEED-002::VERIFY": {
+      "completedAt": "2026-12-22T08:20:52.716Z",
+      "result": "NEEDS_HUMAN"
+    },
+    "GLOBAL::REPORT": {
+      "completedAt": "2026-12-22T08:20:54.015Z",
+      "result": "C:\\Users\\Ziven\\Desktop\\nightshift\\reports\\2026-12-22.md"
     }
   },
   "findings": [
@@ -27,29 +47,52 @@
       "title": "Hardcoded fallback secret in seeded_vuln_config.ts",
       "category": "hardcoded-secret",
       "severity": "HIGH",
+      "source": "seeded-test",
       "component": "seeded_vuln_config.ts",
       "description": "Remove hardcoded fallback secret and require process.env.SEEDED_API_SECRET.",
-      "status": "OPEN",
-      "retries": 0,
+      "status": "NEEDS_HUMAN",
+      "retries": 1,
       "exploitScript": "exploits/SEED-001.sh",
       "triageDecision": "APPROVED",
-      "triageReason": "Low-risk, localized change suitable for automated Tirion fix and verification."
+      "triageReason": "Low-risk, localized change suitable for automated Tirion fix and verification.",
+      "branch": "fix/seed-001",
+      "tirionStatus": "FAILED",
+      "tirionDetail": "exit=ENOENT duration=23ms spawn C:\\Users\\Ziven\\AppData\\Local\\Programs\\tirion\\tirion.exe ENOENT",
+      "sourceDiffStatus": "NO_CHANGES",
+      "unitTestsStatus": "FAILED",
+      "unitTestsDetail": "SKIPPED (NOT CONFIGURED)",
+      "sonarStatus": "UNAVAILABLE",
+      "sonarDetail": "UNAVAILABLE (NONE)",
+      "exploitReplayStatus": "STILL_EXPLOITABLE"
     },
     {
       "id": "SEED-002",
       "title": "SQL injection via string concatenation in seeded_vuln_query.ts",
       "category": "sql-injection",
       "severity": "HIGH",
+      "source": "seeded-test",
       "component": "seeded_vuln_query.ts",
       "description": "Use parameterized query placeholder instead of string concatenation.",
-      "status": "OPEN",
-      "retries": 0,
+      "status": "NEEDS_HUMAN",
+      "retries": 1,
       "exploitScript": "exploits/SEED-002.sh",
       "triageDecision": "APPROVED",
-      "triageReason": "Low-risk, localized change suitable for automated Tirion fix and verification."
+      "triageReason": "Low-risk, localized change suitable for automated Tirion fix and verification.",
+      "branch": "fix/seed-002",
+      "tirionStatus": "FAILED",
+      "tirionDetail": "exit=ENOENT duration=4ms spawn C:\\Users\\Ziven\\AppData\\Local\\Programs\\tirion\\tirion.exe ENOENT",
+      "sourceDiffStatus": "NO_CHANGES",
+      "unitTestsStatus": "FAILED",
+      "unitTestsDetail": "SKIPPED (NOT CONFIGURED)",
+      "sonarStatus": "UNAVAILABLE",
+      "sonarDetail": "UNAVAILABLE (NONE)",
+      "exploitReplayStatus": "STILL_EXPLOITABLE"
     }
   ],
   "crashesDetected": 0,
-  "sonarGateStatus": "UNKNOWN",
-  "notes": []
+  "sonarGateStatus": "UNAVAILABLE (NONE)",
+  "notes": [
+    "SEED-001: Tirion failed (exit=ENOENT duration=23ms)",
+    "SEED-002: Tirion failed (exit=ENOENT duration=4ms)"
+  ]
 }

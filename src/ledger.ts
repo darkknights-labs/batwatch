@@ -14,7 +14,7 @@ export interface FindingRecord {
   title: string;
   category: string;
   severity: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
-  source?: 'red-team' | 'sonar';
+  source?: 'red-team' | 'sonar' | 'seeded-test';
   component: string;
   description: string;
   exploitScript?: string;
@@ -24,6 +24,15 @@ export interface FindingRecord {
   prUrl?: string;
   status: 'OPEN' | 'FIXED' | 'REFUSED' | 'NEEDS_HUMAN';
   retries: number;
+  tirionStatus?: 'APPLIED' | 'FAILED' | 'ALREADY_FIXED';
+  tirionDetail?: string;
+  sourceDiffStatus?: 'PRESENT' | 'NO_CHANGES';
+  unitTestsStatus?: 'PASSED' | 'FAILED' | 'NOT_RUN';
+  unitTestsDetail?: string;
+  sonarStatus?: 'PASSED' | 'FAILED' | 'UNAVAILABLE' | 'NOT_CONFIGURED';
+  sonarDetail?: string;
+  exploitReplayStatus?: 'BLOCKED' | 'STILL_EXPLOITABLE' | 'ERROR';
+  exploitReplayDetail?: string;
 }
 
 export interface LedgerState {
@@ -31,6 +40,7 @@ export interface LedgerState {
   startedAt: string;
   updatedAt: string;
   tokensUsed: number;
+  tokensTracked?: boolean;
   completedSteps: Record<string, { completedAt: string; result?: string }>;
   findings: FindingRecord[];
   crashesDetected: number;

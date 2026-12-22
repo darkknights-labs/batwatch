@@ -44,6 +44,10 @@ export async function runFixerAgent(state: LedgerState, config: NightShiftConfig
           windowsHide: true,
         });
         const durationMs = Date.now() - startMs;
+        const alreadyFixed = /already\s+\*{0,2}fixed\*{0,2}|no changes were needed/i.test(stdout);
+        finding.tirionStatus = alreadyFixed ? 'ALREADY_FIXED' : 'APPLIED';
+        finding.tirionDetail = stdout.trim().slice(0, 300);
+        finding.sourceDiffStatus = alreadyFixed ? 'NO_CHANGES' : 'PRESENT';
         logStep('FIXER', 'TIRION_APPLIED', `Applied Tirion fix for ${finding.id} in ${durationMs}ms`, {
           stdout: stdout.slice(0, 200),
           stderr: stderr.slice(0, 200),
@@ -53,6 +57,9 @@ export async function runFixerAgent(state: LedgerState, config: NightShiftConfig
         const execErr = err as { code?: number | string; stderr?: string; stdout?: string; message?: string };
         const detail = `exit=${execErr.code ?? 'unknown'} duration=${durationMs}ms`;
         finding.status = 'NEEDS_HUMAN';
+        finding.tirionStatus = 'FAILED';
+        finding.tirionDetail = `${detail} ${(execErr.stderr || execErr.message || '').slice(0, 200)}`.trim();
+        finding.sourceDiffStatus = 'NO_CHANGES';
         current.notes.push(`${finding.id}: Tirion failed (${detail})`);
         logStep('FIXER', 'FAILED', `Tirion failed for ${finding.id}; marked NEEDS_HUMAN`, {
           detail,

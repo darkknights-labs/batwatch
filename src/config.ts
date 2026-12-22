@@ -1,4 +1,42 @@
+import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { logStep } from './logger.js';
+
+export function isStaleStagingPath(binPath: string): boolean {
+  return /[/\\]\.tirion-update[/\\]stage[/\\]/i.test(binPath);
+}
+
+export function resolveTirionExecutable(): { path: string; version: string } {
+  const candidates = [process.env.TIRION_PATH, process.env.TIRION_BIN].filter(
+    (p): p is string => Boolean(p && p.trim() && !isStaleStagingPath(p))
+  );
+
+  if (process.platform === 'win32') {
+    try {
+      const out = execFileSync('where.exe', ['tirion'], { encoding: 'utf8', windowsHide: true });
+      for (const line of out.split(/\r?\n/)) {
+        const trimmed = line.trim();
+        if (trimmed && !isStaleStagingPath(trimmed)) {
+          candidates.push(trimmed);
+        }
+      }
+    } catch {
+      // ignore if not on PATH
+    }
+  }
+
+  for (const candidate of candidates) {
+    if (!fs.existsSync(candidate)) continue;
+    try {
+      const version = execFileSync(candidate, ['--version'], { encoding: 'utf8', timeout: 10000, windowsHide: true }).trim();
+      return { path: candidate, version };
+    } catch {
+      // try next
+    }
+  }
+
+  throw new Error('BLOCKED: TIRION_UNAVAILABLE');
+}
 
 export function getAllowedTargets(): Set<string> {
   const raw = process.env.ALLOWED_ORIGINS || 'http://localhost:3000';
