@@ -13,7 +13,7 @@ dist/
 
 # Logs
 logs/
-*.log
+#*.log
 npm-debug.log*
 
 # Test coverage
